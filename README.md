@@ -38,6 +38,11 @@ The desktop stage contains a phone shell and basic scan controls. On mobile,
 the app fills the viewport and scan controls open in a modal drawer. Home,
 Inventory, Activity and Household routes are previews for Phase 2.
 
+Use Tailwind utilities for component styling and responsive layouts. Design
+tokens remain CSS variables exposed through Tailwind's theme; index.css holds
+only tokens and shared element defaults. On mobile, the shell uses the dynamic
+viewport height and only its main content scrolls, keeping navigation visible.
+
 Fictional catalogue, household and seed history live in src/data/. Zustand
 persists inventory and events with versioned, validated browser storage.
 Blocked storage falls back to in-memory state; malformed snapshots use seeds.
