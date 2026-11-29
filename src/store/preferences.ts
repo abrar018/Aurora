@@ -52,6 +52,7 @@ export function isPreferences(value: unknown): value is Preferences {
 }
 
 type PreferenceStore = Preferences & {
+  resetPreferences: () => void
   goBack: () => void
   advanceSetup: () => void
   grantConsent: () => void
@@ -68,6 +69,7 @@ type PreferenceStore = Preferences & {
 export const usePreferences = create<PreferenceStore>()(persist(
   (set) => ({
     ...createPreferences(),
+    resetPreferences: () => set(createPreferences()),
     goBack: () => set((state) => ({ setup: { ...state.setup, step: Math.max(0, state.setup.step - 1) } })),
     advanceSetup: () => set((state) => ({ setup: { ...state.setup, step: Math.max(1, state.setup.step) } })),
     grantConsent: () => set((state) => ({ setup: { ...state.setup, consent: true, step: 2 } })),

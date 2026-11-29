@@ -26,6 +26,7 @@ export function isPremiumData(value: unknown): value is PremiumData {
 }
 
 type PremiumStore = PremiumData & {
+  resetPremium: () => void
   activateDemo: () => void
   returnToFree: () => void
   setAlertDate: (item: ItemId, date: string | null) => void
@@ -34,6 +35,7 @@ type PremiumStore = PremiumData & {
 export const usePremium = create<PremiumStore>()(persist(
   (set, get) => ({
     ...createPremiumData(),
+    resetPremium: () => set(createPremiumData()),
     activateDemo: () => set({ tier: 'premium' }),
     returnToFree: () => set({ tier: 'free' }),
     setAlertDate: (item, date) => {

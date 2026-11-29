@@ -48,6 +48,23 @@
   button, select, input:not([type='checkbox']) { @apply min-h-11 min-w-0 w-full rounded-[10px] border border-border bg-surface p-3 text-inherit; font: inherit; }
   button { @apply cursor-pointer text-sm font-[650] hover:underline; }
   button:disabled { @apply cursor-not-allowed opacity-50 no-underline; }
+  select:disabled { @apply cursor-not-allowed border-dashed bg-background opacity-50; }
   input[type='checkbox'] { accent-color: var(--accent); }
   summary { @apply min-h-11 py-3; }
+}
+
+/* Grocery movement is a visual effect; the pass coordinator owns completion. */
+@keyframes grocery-in {
+  from { transform: translateY(76px) scale(1.1); opacity: .4; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes grocery-out {
+  from { transform: translateY(0) scale(1); opacity: 1; }
+  to { transform: translateY(76px) scale(1.1); opacity: .4; }
+}
+.doorway-pass { transform-origin: 150px 108px; animation-fill-mode: both; animation-timing-function: ease-in-out; }
+.doorway-pass-add { animation-name: grocery-in; }
+.doorway-pass-remove { animation-name: grocery-out; }
+@media (prefers-reduced-motion: reduce) {
+  .doorway-pass { animation-duration: 80ms !important; }
 }

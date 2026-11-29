@@ -115,4 +115,39 @@ Premium state uses the versioned, validated shelfsense-premium storage entry
 and the same storage fallback as the rest of the app. Unit tests cover plan
 gates, calendar dates, live inventory matching, history filters and persistence.
 
-Animated camera/doorway simulation and the scripted demo remain for Phase 4.
+## Phase 4 simulator and projector mode
+
+The desktop stage fits 1280×720 and 1920×1080 viewports without page scrolling.
+The phone and simulator use the viewport height; phone content scrolls internally.
+At narrower sizes, the simulator remains available in the mobile drawer.
+
+Manual passes animate a catalogue grocery across a dual-RGB-camera doorway
+diagram. Left and right food-only mock views show the label and bounding box.
+High/low are explicit demo inputs, never recognition scores. The completion
+coordinator calls simulateScan once with a stable pass ID, including when both
+the animation event and timer fallback fire. Reset or consent revocation cancels
+an unfinished pass. Reduced motion shortens animation while retaining completion.
+
+Play demo opens a confirmation before resetting all stores to demo-ready. The
+presenter then uses Next and Back for the four-step story:
+
+1. Milk crosses inward, then Activity highlights the completed pass.
+2. Inventory highlights the updated milk count.
+3. Yogurt crosses inward with low demo confidence. Confirm Yogurt on the phone,
+   or use Do it for me in the simulator; Next waits for confirmation.
+4. Shopping searches milk and displays the Already at home duplicate warning.
+
+Back revisits a step without replaying completed passes. Manual passes pause
+during the script. End demo keeps completed passes; Play demo can start another
+deterministic run. Script sequencing is a pure reducer in src/simulator/script.ts.
+
+First run and Demo-ready both require confirmation and reset inventory/activity,
+preferences (including household, shopping list and active member), and Premium.
+First run returns to setup with scanning disabled. Demo-ready reaches completed
+setup through grantConsent, pairScanner, acknowledgeFit(800) and finishAlignment,
+leaving Premium free and the shopping list empty. A demo-ready reset grants demo
+consent only; no real camera is used. Premium dates and fictional purchase
+history retain their Phase 3 behavior outside these explicit resets.
+
+On mobile the script launch is hidden; manual passes, both mock views and both
+confirmed reset options remain available. No new dependencies are required.

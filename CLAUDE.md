@@ -10,7 +10,7 @@ A retrofit band mounts on the top front of an existing fridge. Two wide-angle ca
 
 1. **Frontend only.** No backend, no real auth, no real payments, no real camera or ML. All data is mocked and saved in browser storage. Never add a server, database or third-party API.
 2. **Simulate the hardware.** Scanner events come from the in-app simulator through one function, `simulateScan({ item, direction, confidence, member })`. UI components never fabricate events directly.
-3. **Stay faithful to the report.** Use the report's figures ($549, $4.99/mo, 650–950 mm band width, C$1,300/yr avoidable household waste, Calgary beachhead). Don't invent accuracy rates, test results or customer quotes. The report says recognition accuracy is untested, so the UI must not claim it is proven.
+3. **Stay faithful to the report.** Use the report's figures ($549, $4.99/mo, 650–950 mm band width, C$1,300/yr avoidable household waste, Calgary beachhead). Don't invent accuracy rates, test results or customer quotes. The report says recognition accuracy is untested, so the UI must not claim it is proven. Never show confidence as a percentage or score; use the simulator's high/low demo input only.
 4. **Hardware story = dual RGB cameras on Pi 5** (report §1.3). Don't show a depth sensor or Pi Zero 2 W in the UI, even though the financial sections mention them.
 5. **Privacy is part of the product.** Onboarding must include camera consent and state the on-device processing / labels-only upload model. Never show household members in mock camera views; show only food items and bounding boxes.
 6. **Mock commerce is clearly labelled.** Premium upgrade and pre-order flows must say "Demo — no charge" and must never collect real card details.
@@ -53,14 +53,15 @@ A retrofit band mounts on the top front of an existing fridge. Two wide-angle ca
 1. **Foundation:** scaffold, tokens, phone shell, tab nav, mock data, event engine.
 2. **Core screens:** onboarding/setup, home, inventory, activity, review queue, shopping mode, household.
 3. **Premium:** expiry alerts, meal ideas, purchase history, all behind a mock paywall.
-4. **Simulator and polish:** animated doorway pass, dual camera views, scripted 4-step demo, reset button.
+4. **Simulator and polish:** animated doorway pass, dual camera views, scripted 4-step demo, reset button (resets every store). Designed for the projector split-screen (see Resolved decisions).
 5. **(Optional, only if asked)** Pitch landing page with a mock $25 refundable pre-order.
 
 The scripted demo story must always work end to end:
 1. An item passes the doorway.
 2. It appears live in activity and inventory.
 3. A low-confidence item lands in the review queue and is fixed in one tap.
-4. In shopping mode, the user sees it's already at home and avoids a duplicate.
+4. In shopping mode, the user sees it's already at
+ home and avoids a duplicate.
 
 ## Working conventions
 
@@ -75,4 +76,7 @@ The scripted demo story must always work end to end:
 
 - Final product name: "ShelfSense" is the working name.
 - Whether Phase 5 (landing page) is in scope.
-- Main presentation format: projector split-screen vs. on attendees' phones.
+
+## Resolved decisions
+
+- **Presentation format (2026-11-28): projector split-screen.** The desktop demo stage is the primary target and must fit 1280×720 and 1920×1080 without page scrolling, readable from the back of a room. The 360 px mobile drawer must keep working but may be simpler.

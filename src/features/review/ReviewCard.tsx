@@ -3,6 +3,7 @@ import { catalogue, findItem, quantityLabel, type ItemId } from '../../data/cata
 import { household } from '../../data/household'
 import type { ScanEvent, ScanInput } from '../../store/engine'
 import { useDemoStore } from '../../store/demo'
+import { useSimulation } from '../../simulator/SimulationContext'
 
 export function ReviewCard({ event, onResolved }: { event: ScanEvent; onResolved: (message: string) => void }) {
   const [item, setItem] = useState<ItemId>(event.item)
@@ -12,6 +13,8 @@ export function ReviewCard({ event, onResolved }: { event: ScanEvent; onResolved
   const resolve = useDemoStore((state) => state.resolveReview)
   const needsStock = direction === 'remove' && inventory[item] === 0
   const confirmNeedsStock = event.direction === 'remove' && inventory[event.item] === 0
+  const { script, yogurtId } = useSimulation()
+  const scripted = !!script.runId && event.id === yogurtId
   function apply(corrected: ItemId | null, correctedDirection = direction) {
     try {
       resolve(event.id, corrected, correctedDirection)
@@ -26,7 +29,7 @@ export function ReviewCard({ event, onResolved }: { event: ScanEvent; onResolved
     {confirmNeedsStock && <p className="text-sm">There’s none of this item at home to remove. Dismiss the scan, or correct its item or direction.</p>}
     <div className="grid gap-3">
       <button className="border-accent bg-accent text-on-accent" disabled={confirmNeedsStock} onClick={() => apply(event.item, event.direction)}>Confirm {findItem(event.item).name}</button>
-      <details className="rounded-xl border border-border p-3"><summary className="cursor-pointer text-sm font-bold">Correct item or direction</summary>
+      {!scripted && <details className="rounded-xl border border-border p-3"><summary className="cursor-pointer text-sm font-bold">Correct item or direction</summary>
         <form onSubmit={(submit) => { submit.preventDefault(); apply(item) }}>
           <label>Correct grocery<select value={item} onChange={(change) => { setItem(change.target.value as ItemId); setError('') }}>{catalogue.map((entry) => <option key={entry.id} value={entry.id}>{entry.name}</option>)}</select></label>
           <label>Correct direction<select value={direction} onChange={(change) => { setDirection(change.target.value as ScanInput['direction']); setError('') }}><option value="add">Into fridge</option><option value="remove">Out of fridge</option></select></label>
@@ -34,8 +37,8 @@ export function ReviewCard({ event, onResolved }: { event: ScanEvent; onResolved
           {needsStock && <p className="text-xs">There’s none of this item to remove. Check the item and direction, or dismiss this scan.</p>}
           <button type="submit" disabled={needsStock}>Apply correction</button>
         </form>
-      </details>
-      <button onClick={() => apply(null)}>Dismiss scan</button>
+      </details>}
+      {scripted ? <p className="text-xs">Confirm this yogurt suggestion to continue the presenter’s demo.</p> : <button onClick={() => apply(null)}>Dismiss scan</button>}
     </div>
     {error && <p role="alert" className="text-sm font-semibold">{error}</p>}
   </article>
