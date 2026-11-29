@@ -4,9 +4,42 @@ import { createSeedData } from '../src/data/seed.ts'
 import { isDemoData, recordScan, resolveScan, type ScanInput } from '../src/store/engine.ts'
 import { simulateScan, useDemoStore } from '../src/store/demo.ts'
 import { browserStorage } from '../src/store/storage.ts'
+import { createPreferences, usePreferences } from '../src/store/preferences.ts'
 
 const scan: ScanInput = { item: 'milk', direction: 'add', confidence: 'high', member: 'alex' }
 const timestamp = '2026-11-27T18:00:00Z'
+
+function completeSetup() {
+  const actions = usePreferences.getState()
+  actions.grantConsent()
+  actions.pairScanner()
+  actions.acknowledgeFit(800)
+  actions.finishAlignment()
+}
+
+test('scan entry refuses before consent, during setup, and after revocation without changing data', () => {
+  usePreferences.setState(createPreferences())
+  useDemoStore.getState().resetDemo()
+  const before = useDemoStore.getState()
+  assert.throws(() => simulateScan(scan), /Finish setup to start scanning/)
+  assert.equal(useDemoStore.getState(), before)
+  usePreferences.setState({ setup: { ...createPreferences().setup, complete: true } })
+  assert.throws(() => simulateScan(scan), /Finish setup to start scanning/)
+  assert.equal(useDemoStore.getState(), before)
+  usePreferences.setState(createPreferences())
+  usePreferences.getState().grantConsent()
+  assert.throws(() => simulateScan(scan), /Finish setup to start scanning/)
+  assert.equal(useDemoStore.getState(), before)
+  completeSetup()
+  simulateScan(scan)
+  assert.equal(useDemoStore.getState().inventory.milk, 2)
+  usePreferences.getState().revokeConsent()
+  const revoked = useDemoStore.getState()
+  assert.throws(() => simulateScan(scan), /Finish setup to start scanning/)
+  assert.equal(useDemoStore.getState(), revoked)
+  useDemoStore.getState().resetDemo()
+  usePreferences.setState(createPreferences())
+})
 
 test('completed passes change whole counts once; delivery retries are idempotent', () => {
   const seed = createSeedData()
@@ -39,6 +72,18 @@ test('out-of-stock removals await review and cannot make counts negative', () =>
   assert.equal(next.inventory.yogurt, 0)
 })
 
+test('direction corrections use the corrected stock movement and retain the suggestion', () => {
+  const next = recordScan(createSeedData(), { ...scan, item: 'yogurt', direction: 'remove' }, 'direction', timestamp)
+  const corrected = resolveScan(next, 'direction', 'carrots', 'add')
+  assert.equal(corrected.inventory.carrots, 1)
+  assert.equal(corrected.inventory.yogurt, 0)
+  assert.equal(corrected.events[0].direction, 'add')
+  assert.equal(corrected.events[0].recognizedItem, 'yogurt')
+  assert.equal(corrected.events[0].recognizedDirection, 'remove')
+  assert.equal(resolveScan(corrected, 'direction', 'milk', 'add'), corrected)
+  assert.equal(isDemoData(JSON.parse(JSON.stringify(corrected))), true)
+})
+
 test('storage validation rejects corrupt data and accepts a serializable snapshot', () => {
   assert.equal(isDemoData(JSON.parse(JSON.stringify(createSeedData()))), true)
   assert.equal(isDemoData({ inventory: {}, events: [] }), false)
@@ -57,6 +102,7 @@ test('scan entry point integrates inventory, review, persistence and unavailable
     removeItem: (key: string) => values.delete(key),
   } })
   try {
+    completeSetup()
     useDemoStore.getState().resetDemo()
     simulateScan({ ...scan, scanId: 'integration' })
     simulateScan({ ...scan, scanId: 'integration' })
@@ -82,5 +128,6 @@ test('scan entry point integrates inventory, review, persistence and unavailable
     if (original) Object.defineProperty(globalThis, 'localStorage', original)
     else Reflect.deleteProperty(globalThis, 'localStorage')
     useDemoStore.getState().resetDemo()
+    usePreferences.setState(createPreferences())
   }
 })

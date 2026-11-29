@@ -13,6 +13,8 @@ export type ScanEvent = Omit<ScanInput, 'scanId'> & {
   id: string
   timestamp: string
   status: 'applied' | 'pending' | 'dismissed'
+  recognizedItem?: ItemId
+  recognizedDirection?: ScanInput['direction']
 }
 export type DemoData = {
   inventory: Record<ItemId, number>
@@ -52,14 +54,19 @@ export function recordScan(data: DemoData, input: ScanInput, id: string, timesta
   }
 }
 
-export function resolveScan(data: DemoData, id: string, item: ItemId | null): DemoData {
+export function resolveScan(data: DemoData, id: string, item: ItemId | null, direction?: ScanInput['direction']): DemoData {
   const event = data.events.find((entry) => entry.id === id)
   if (!event || event.status !== 'pending') return data
   if (item !== null && !catalogue.some((entry) => entry.id === item)) throw new Error('Unknown grocery item')
+  if (direction !== undefined && direction !== 'add' && direction !== 'remove') throw new Error('Unknown scan direction')
+  const resolvedDirection = direction ?? event.direction
+  const changed = item !== null && (item !== event.item || resolvedDirection !== event.direction)
   return {
-    inventory: item === null ? data.inventory : applyInventory(data, item, event.direction),
+    inventory: item === null ? data.inventory : applyInventory(data, item, resolvedDirection),
     events: data.events.map((entry) => entry.id === id
-      ? { ...entry, item: item ?? entry.item, status: item === null ? 'dismissed' : 'applied' }
+      ? { ...entry, item: item ?? entry.item, direction: item === null ? entry.direction : resolvedDirection,
+          ...(changed ? { recognizedItem: entry.item, recognizedDirection: entry.direction } : {}),
+          status: item === null ? 'dismissed' : 'applied' }
       : entry),
   }
 }
@@ -68,14 +75,17 @@ export function resolveScan(data: DemoData, id: string, item: ItemId | null): De
 export function isDemoData(value: unknown): value is DemoData {
   if (!value || typeof value !== 'object') return false
   const data = value as Partial<DemoData>
-  if (!data.inventory || !Array.isArray(data.events)) return false
+  if (!data.inventory || typeof data.inventory !== 'object' || Array.isArray(data.inventory) || !Array.isArray(data.events)) return false
   const inventory = data.inventory
+  if (Object.keys(inventory).length !== catalogue.length) return false
   if (!catalogue.every(({ id }) => Number.isSafeInteger(inventory[id]) && inventory[id] >= 0)) return false
   const ids = new Set<string>()
   return data.events.every((event: unknown) => {
     if (!event || typeof event !== 'object') return false
     const entry = event as ScanEvent
     try { validateScan(entry) } catch { return false }
+    if (entry.recognizedItem !== undefined && !catalogue.some((item) => item.id === entry.recognizedItem)) return false
+    if (entry.recognizedDirection !== undefined && !['add', 'remove'].includes(entry.recognizedDirection)) return false
     if (typeof entry.id !== 'string' || !entry.id || ids.has(entry.id)
       || typeof entry.timestamp !== 'string' || !Number.isFinite(Date.parse(entry.timestamp))
       || !['applied', 'pending', 'dismissed'].includes(entry.status)) return false
