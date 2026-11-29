@@ -1,36 +1,49 @@
 import { findItem } from '../data/catalogue'
 import { cameraFrames } from '../data/simulator'
 import { useSimulation } from './SimulationContext'
+import { Icon } from '../components/Icon'
+import { useLastPassResolution } from './useLastPass'
 
 export function ScanVisuals() {
   const { running, lastInput, finishPass } = useSimulation()
   const item = findItem(lastInput.item)
-  return <figure className="m-0">
-    <div className="grid h-[190px] grid-cols-[1.1fr_1fr] gap-3 md:h-[clamp(130px,22dvh,240px)]">
-      <div className="relative min-w-0 overflow-hidden rounded-2xl border border-border bg-surface">
-        <svg viewBox="0 0 300 210" className="size-full" role="img" aria-label={`Fridge doorway. ${item.name} ${lastInput.direction === 'add' ? 'going in' : 'going out'}.`}>
-          <rect x="50" y="36" width="200" height="150" rx="12" fill="var(--background)" stroke="var(--border)" strokeWidth="2" />
-          <rect x="40" y="26" width="220" height="16" rx="8" fill="var(--foreground)" />
-          <circle cx="53" cy="34" r="5" fill="var(--accent)" /><circle cx="247" cy="34" r="5" fill="var(--accent)" />
-          <path d="M56 40 L128 105 M244 40 L172 105" stroke="var(--accent)" strokeDasharray="5 5" fill="none" />
-          <path d="M70 98 H230 M70 143 H230" stroke="var(--border)" fill="none" />
-          <text x="150" y="17" textAnchor="middle" fontSize="11" fill="var(--foreground)">DUAL RGB CAMERA BAND</text>
-          <text x="150" y="203" textAnchor="middle" fontSize="12" fill="var(--foreground)">{lastInput.direction === 'add' ? '↑ Into the fridge' : '↓ Out of the fridge'}</text>
+  const into = lastInput.direction === 'add'
+  const resolution = useLastPassResolution()
+  const low = lastInput.confidence === 'low' && !resolution
+  const mark = low ? 'var(--review)' : 'var(--tint)'
+  const reading = resolution === 'applied' ? 'Reviewed · confirmed' : resolution === 'dismissed' ? 'Reviewed · dismissed' : low ? 'Low · needs review' : 'High · demo input'
+  return <figure className="group p-3 2xl:p-4">
+    <div className="grid gap-3 md:h-[clamp(170px,33dvh,400px)] md:grid-cols-[1.15fr_1fr]">
+      <div className="flex h-[200px] min-h-0 min-w-0 flex-col overflow-hidden rounded-[10px] bg-surface-2 md:h-auto">
+        <p className="subhead shrink-0 pt-2 text-center font-semibold text-label-2 xl:text-[16px]">Dual RGB camera band</p>
+        <svg viewBox="30 20 240 174" className="min-h-0 w-full flex-1" preserveAspectRatio="xMidYMid meet" role="img" aria-label={`Fridge doorway. ${item.name} ${into ? 'going in' : 'going out'}.`}>
+          <rect x="48" y="38" width="204" height="152" rx="10" fill="var(--bg)" stroke="var(--separator)" strokeWidth="2" />
+          <path d="M60 96 H240 M60 142 H240" stroke="var(--separator)" strokeWidth="2" />
+          <path d="M54 34 L150 84 L104 160 Z M246 34 L150 84 L196 160 Z" fill="var(--tint)" fillOpacity="0.1" stroke="var(--tint)" strokeOpacity="0.45" strokeDasharray="4 5" />
+          <rect x="34" y="24" width="232" height="20" rx="10" fill="var(--surface-3)" />
+          <circle cx="54" cy="34" r="6" fill="var(--tint)" /><circle cx="246" cy="34" r="6" fill="var(--tint)" />
           <g key={running?.pass.id ?? `idle-${item.id}`} className={running ? `doorway-pass doorway-pass-${lastInput.direction}` : undefined} style={{ animationDuration: `${running?.duration ?? 0}ms` }} onAnimationEnd={() => { if (running) finishPass(running.pass.id) }}>
-            <rect x="119" y="79" width="62" height="57" rx="10" fill="var(--surface)" stroke="var(--accent)" strokeWidth="2" />
-            <text x="150" y="120" textAnchor="middle" fontSize="34">{item.symbol}</text>
+            <rect x="118" y="80" width="64" height="64" rx="16" fill="var(--surface)" stroke={mark} strokeWidth="2.5" />
+            <g transform="translate(130 92)" style={{ color: mark }}><Icon name={item.id} size={40} /></g>
           </g>
         </svg>
-        <span className="absolute right-2 bottom-7 rounded bg-surface px-2 text-[10px] font-bold text-accent">{running ? 'Crossing…' : 'Doorway concept'}</span>
+        <div className="flex shrink-0 items-center justify-between gap-2 px-2 pb-2"><span className={`badge xl:text-[15px] ${into ? 'badge-tint' : 'badge-remove'}`}><Icon name={into ? 'into' : 'out'} size={15} />{into ? 'Into fridge' : 'Out of fridge'}</span><span className="badge xl:text-[15px]">{running ? 'Crossing…' : 'Doorway concept'}</span></div>
       </div>
-      <div className="grid min-h-0 grid-rows-2 gap-2">
-        {cameraFrames.map((camera) => <div className="relative overflow-hidden rounded-xl border border-border bg-background" key={camera.id} role="img" aria-label={`${camera.label} mock food view: ${item.name}, ${lastInput.confidence === 'low' ? 'Low · needs review' : 'High · demo input'}`}>
-          <span className="absolute top-1 left-2 text-[10px] font-bold xl:text-xs">{camera.label}</span>
-          <div className="absolute flex items-center justify-center border-2 border-accent" style={{ left: `${camera.box.x}%`, top: `${camera.box.y}%`, width: `${camera.box.width}%`, height: `${camera.box.height}%` }}><span aria-hidden="true" className="text-3xl 2xl:text-4xl" style={{ transform: `skewY(${camera.skew}deg)` }}>{item.symbol}</span><span className="absolute right-0 bottom-0 bg-surface px-1 text-[10px] font-semibold">{item.name}</span></div>
-          <span className="absolute right-1 bottom-0 bg-surface px-1 text-[9px] xl:text-[10px]">{lastInput.confidence === 'low' ? 'Low · needs review' : 'High · demo input'}</span>
+      <div className="grid h-[150px] min-h-0 grid-cols-2 gap-3 md:h-auto md:grid-cols-1 md:grid-rows-2">
+        {cameraFrames.map((camera) => <div className="relative flex min-h-0 flex-col overflow-hidden rounded-[10px] bg-feed text-white" key={camera.id} role="img" aria-label={`${camera.label} mock food view: ${item.name}, ${reading}`}>
+          <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(255_255_255/0.07),transparent_70%)]" />
+          {running && <div aria-hidden="true" className="scan-sweep absolute inset-x-0 top-0 h-full bg-[linear-gradient(transparent_48%,rgb(255_255_255/0.16)_50%,transparent_52%)]" />}
+          <span className="relative flex shrink-0 items-center gap-1 px-2 pt-1.5 text-[13px] leading-4 font-semibold whitespace-nowrap text-white/85 xl:text-[15px] xl:leading-5"><Icon name="camera" size={15} />{camera.label}<span className="hidden sm:inline">&nbsp;· on device</span></span>
+          <div className="relative min-h-0 flex-1">
+            <div className="absolute top-[22px] bottom-1 rounded-[6px] border-2 xl:top-[24px]" style={{ borderColor: mark, left: `${camera.box.x}%`, width: `${camera.box.width}%` }}>
+              <span className="absolute bottom-full -left-0.5 mb-px rounded-[4px] px-1.5 text-[13px] leading-[18px] font-semibold xl:text-[15px] xl:leading-5" style={{ background: mark, color: low ? 'var(--on-review)' : 'var(--on-tint)' }}>{item.name}</span>
+              <span className="absolute inset-0 flex items-center justify-center text-white/90" style={{ transform: `skewY(${camera.skew}deg)` }}><Icon name={item.id} size={30} /></span>
+            </div>
+          </div>
+          <span className="relative mx-1.5 mb-1.5 shrink-0 self-end rounded-full bg-black/75 px-2 text-[13px] leading-[18px] font-semibold xl:text-[16px] xl:leading-[22px]" style={{ color: low ? '#ffb340' : '#5fe08a' }}>{reading}</span>
         </div>)}
       </div>
     </div>
-    <figcaption className="mt-1 text-[11px] leading-tight opacity-85 xl:text-xs">Mock view: no camera or recognition model is running.</figcaption>
+    <figcaption className="subhead mt-2 flex items-start gap-1.5 text-label-2"><span className="mt-0.5 shrink-0"><Icon name="shield" size={16} /></span><span>Mock view: no camera or recognition model is running. Images would stay on the device; only labels sync.</span></figcaption>
   </figure>
 }

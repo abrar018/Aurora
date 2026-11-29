@@ -1,5 +1,5 @@
 import { catalogue, findItem } from '../../data/catalogue.ts'
-import { mealIdeas, type PremiumData, type PurchaseRecord } from '../../data/premium.ts'
+import { mealIdeas, type PremiumData, type PremiumFeatureId, type PurchaseRecord } from '../../data/premium.ts'
 import type { DemoData } from '../../store/engine.ts'
 
 export function expiryEntries(inventory: DemoData['inventory'], dates: PremiumData['dates'], today: string) {
@@ -23,3 +23,5 @@ export function filterPurchases(purchases: PurchaseRecord[], query: string, memb
     && (member === 'all' || entry.member === member) && (!since || entry.date >= since))
     .sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id))
 }
+
+export const featureIcons = { expiry: 'calendar', meals: 'meal', history: 'receipt' } as const satisfies Record<PremiumFeatureId, string>

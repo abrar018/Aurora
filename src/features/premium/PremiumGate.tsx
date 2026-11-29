@@ -1,7 +1,9 @@
 import { Outlet, useLocation } from 'react-router'
 import { usePremium } from '../../store/premium'
 import { getPremiumFeature, premiumPlan } from '../../data/premium'
-import { ActionLink, Card, PageHeading, Pill } from '../../components/ui'
+import { ActionLink, Badge, IconChip, PageHeading } from '../../components/ui'
+import { featureIcons } from './model'
+import { PlanPrice } from './PremiumBits'
 
 export function PremiumGate() {
   const tier = usePremium((state) => state.tier)
@@ -9,8 +11,16 @@ export function PremiumGate() {
   const feature = getPremiumFeature(location.pathname.split('/').at(-1))
   if (tier === 'premium') return <Outlet />
   return <>
-    <PageHeading eyebrow="Premium preview · locked" title={feature?.title ?? 'Premium features'}>{feature?.description}</PageHeading>
-    <Card><Pill>Locked preview</Pill><h2 className="mt-4">{feature?.preview}</h2><p className="text-sm">Unlock the optional Premium demo to explore this feature. Your base shared inventory stays free.</p><p className="font-bold">${premiumPlan.monthlyPriceCAD.toFixed(2)} CAD/month</p><p className="text-sm font-bold">{premiumPlan.demoLabel}</p><p className="text-xs opacity-85">No real subscription, payment details or charges.</p><ActionLink primary to={`/premium/upgrade${feature ? `?feature=${feature.id}` : ''}`}>Preview Premium upgrade</ActionLink></Card>
-    <div className="mt-6 flex flex-wrap gap-3"><ActionLink to="/premium">See all Premium features</ActionLink><ActionLink to="/inventory">Keep using free inventory</ActionLink></div>
+    <PageHeading title={feature?.title ?? 'Premium features'}>{feature?.description}</PageHeading>
+    <div className="group flex flex-col items-center p-6 text-center">
+      <IconChip icon={feature ? featureIcons[feature.id] : 'star'} tone="neutral" size={56} />
+      <h2 className="title-2 mt-3">Included with Premium</h2>
+      <div className="mt-3"><Badge icon="lock">Locked preview</Badge></div>
+      <p className="subhead mt-2 text-label-2">Unlock the optional Premium demo to explore this feature. Your base shared inventory stays free.</p>
+      <div className="mt-4"><PlanPrice /></div>
+      <p className="footnote font-semibold">{premiumPlan.demoLabel} · no real subscription, payment details or charges</p>
+      <div className="mt-5 w-full"><ActionLink variant="primary" block to={`/premium/upgrade${feature ? `?feature=${feature.id}` : ''}`}>Preview Premium upgrade</ActionLink></div>
+    </div>
+    <div className="mt-4 grid grid-cols-2 gap-2"><ActionLink to="/premium">All features</ActionLink><ActionLink to="/inventory">Free inventory</ActionLink></div>
   </>
 }

@@ -1,7 +1,9 @@
 import { useNavigate, useSearchParams } from 'react-router'
 import { premiumFeatures, premiumPlan, getPremiumFeature } from '../../data/premium'
 import { usePremium } from '../../store/premium'
-import { ActionLink, Card, PageHeading } from '../../components/ui'
+import { ActionLink, Badge, IconChip, PageHeading } from '../../components/ui'
+import { featureIcons } from './model'
+import { PlanPrice } from './PremiumBits'
 
 export function Upgrade() {
   const [params] = useSearchParams()
@@ -11,9 +13,16 @@ export function Upgrade() {
   const activate = usePremium((state) => state.activateDemo)
   const navigate = useNavigate()
   return <>
-    <PageHeading eyebrow="Mock upgrade" title="Make room for Premium.">{premiumPlan.demoLabel}</PageHeading>
-    <Card><h2>Optional Premium</h2><p className="text-3xl font-bold">${premiumPlan.monthlyPriceCAD.toFixed(2)} <span className="text-sm font-normal">CAD/month</span></p><ul className="list-disc space-y-2 pl-5 text-sm">{premiumFeatures.map((entry) => <li key={entry.id}>{entry.title}</li>)}</ul><p className="text-sm">Base shared inventory: free.</p></Card>
-    <div className="rounded-2xl border-2 border-accent bg-background p-4"><h2 className="text-lg">{premiumPlan.demoLabel}</h2><p className="text-sm">This button only unlocks sample features in this browser. No card details, checkout, billing or real subscription. You can return to the free demo from the Premium page.</p><button className="border-accent bg-accent text-on-accent" onClick={() => { activate(); navigate(destination, { replace: true }) }}>{active ? 'Continue to Premium demo' : 'Unlock Premium demo — no charge'}</button></div>
-    <div className="mt-6"><ActionLink to={feature ? `/premium/${feature.id}` : '/premium'}>Back to {feature ? 'feature preview' : 'plans'}</ActionLink></div>
+    <PageHeading title="Upgrade">Mock upgrade · {premiumPlan.demoLabel}</PageHeading>
+    <div className="group">
+      <div className="p-4"><h2 className="headline">Optional Premium</h2><PlanPrice /><p className="footnote">Base shared inventory: free.</p></div>
+      <ul className="rows rows-icon border-t border-separator">{premiumFeatures.map((entry) => <li key={entry.id} className="cell"><IconChip icon={featureIcons[entry.id]} tone="tint" size={30} /><span>{entry.title}</span></li>)}</ul>
+    </div>
+    <div className="group mt-4 p-4 outline-2 -outline-offset-2 outline-review">
+      <Badge tone="review">{premiumPlan.demoLabel}</Badge>
+      <p className="subhead mt-3 text-label-2">This button only unlocks sample features in this browser. No card details, checkout, billing or real subscription. You can return to the free demo from the Premium page.</p>
+      <button className="btn btn-primary btn-block mt-4" onClick={() => { activate(); navigate(destination, { replace: true }) }}>{active ? 'Continue to Premium demo' : 'Unlock Premium demo — no charge'}</button>
+    </div>
+    <div className="mt-4"><ActionLink to={destination} variant="plain" block>Back to {feature ? 'feature preview' : 'plans'}</ActionLink></div>
   </>
 }

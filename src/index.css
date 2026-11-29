@@ -1,70 +1,245 @@
 @import 'tailwindcss';
-:root {
-  font-family: system-ui, sans-serif;
+
+/*
+  ShelfSense design tokens. Dark is the projected theme and the default;
+  light mirrors it at the same contrast targets (WCAG AA).
+*/
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --stage: #111113;
+  --bg: #000000;
+  --surface: #1c1c1e;
+  --surface-2: #2c2c2e;
+  --surface-3: #3a3a3c;
+  --fill: rgb(118 118 128 / 0.26);
+  --hover: rgb(255 255 255 / 0.07);
+  --label: #ffffff;
+  --label-2: rgb(235 235 245 / 0.7);
+  --label-3: rgb(235 235 245 / 0.42);
+  --separator: rgb(84 84 88 / 0.62);
+  --tint: #30d158;
+  --tint-text: #30d158;
+  --tint-fill: 17%;
+  --on-tint: #000000;
+  --review: #ff9f0a;
+  --on-review: #000000;
+  --on-color: #000000;
+  --remove: #ff6961;
+  --link: #5eb1ff;
+  --member-1: #5eb1ff;
+  --member-2: #d38cff;
+  --bezel: #2c2c2e;
+  --feed: #0c0d0e;
+  --shadow: 0 30px 70px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.4);
+}
+:root[data-theme='light'] {
   color-scheme: light;
-  --background: #f5f7f2;
-  --foreground: #182d25;
-  --accent: #236342;
-  --on-accent: #ffffff;
+  --stage: #e3e3e8;
+  --bg: #f2f2f7;
   --surface: #ffffff;
-  --border: #62766a;
-  background: var(--background);
-  color: var(--foreground);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --background: #13221b;
-    --foreground: #edf4ec;
-    --accent: #9bdbb0;
-    --on-accent: #13221b;
-    --surface: #20362a;
-    --border: #9cae9f;
-  }
-}
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-accent: var(--accent);
-  --color-on-accent: var(--on-accent);
-  --color-surface: var(--surface);
-  --color-border: var(--border);
+  --surface-2: #e9e9ee;
+  --surface-3: #d1d1d6;
+  --fill: rgb(118 118 128 / 0.14);
+  --hover: rgb(0 0 0 / 0.04);
+  --label: #000000;
+  --label-2: rgb(60 60 67 / 0.8);
+  --label-3: rgb(60 60 67 / 0.5);
+  --separator: rgb(60 60 67 / 0.24);
+  --tint: #248a3d;
+  --tint-text: #145a24;
+  --tint-fill: 11%;
+  --on-tint: #ffffff;
+  --review: #c24e00;
+  --on-review: #ffffff;
+  --on-color: #ffffff;
+  --remove: #d70015;
+  --link: #0050d8;
+  --member-1: #0050d8;
+  --member-2: #8944ab;
+  --bezel: #1c1c1e;
+  --feed: #141517;
+  --shadow: 0 30px 60px rgb(20 20 40 / 0.22), 0 2px 6px rgb(20 20 40 / 0.12);
 }
 
-/* Shared element defaults only. Layout and component styling use utilities. */
-@layer base {
-  body { @apply m-0 min-w-80; }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-  h1 { @apply my-3 text-[32px] leading-[1.15] font-[750] tracking-[-1px]; }
-  h2 { @apply mt-2 mb-4 text-2xl leading-[1.2] font-bold; }
-  h3 { @apply mt-6 mb-3 text-lg font-[650]; }
-  p { @apply my-3 leading-[1.6]; }
-  a { @apply underline-offset-4; }
-  time { @apply mt-1 block text-[13px]; }
-  form { @apply mt-6 grid gap-4; }
-  label { @apply grid min-w-0 gap-2 text-[13px] font-semibold; }
-  button, select, input:not([type='checkbox']) { @apply min-h-11 min-w-0 w-full rounded-[10px] border border-border bg-surface p-3 text-inherit; font: inherit; }
-  button { @apply cursor-pointer text-sm font-[650] hover:underline; }
-  button:disabled { @apply cursor-not-allowed opacity-50 no-underline; }
-  select:disabled { @apply cursor-not-allowed border-dashed bg-background opacity-50; }
-  input[type='checkbox'] { accent-color: var(--accent); }
-  summary { @apply min-h-11 py-3; }
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --color-stage: var(--stage);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-fill: var(--fill);
+  --color-label: var(--label);
+  --color-label-2: var(--label-2);
+  --color-label-3: var(--label-3);
+  --color-separator: var(--separator);
+  --color-tint: var(--tint);
+  --color-tint-text: var(--tint-text);
+  --color-on-tint: var(--on-tint);
+  --color-review: var(--review);
+  --color-on-review: var(--on-review);
+  --color-remove: var(--remove);
+  --color-link: var(--link);
+  --color-feed: var(--feed);
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
 }
+
+@layer base {
+  html { background: var(--stage); }
+  body {
+    margin: 0;
+    min-width: 360px;
+    background: var(--stage);
+    color: var(--label);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.32;
+    letter-spacing: -0.01em;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    caret-color: var(--tint);
+  }
+  * { scrollbar-color: var(--surface-3) transparent; scrollbar-width: thin; }
+  ::selection { background: color-mix(in srgb, var(--tint) 38%, transparent); }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 8px; }
+  h1, h2, h3, p, figure, ul, ol, dl, dd { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  a { color: inherit; text-decoration: none; }
+  time { font-variant-numeric: tabular-nums; }
+  button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+  button { cursor: pointer; background: none; border: 0; padding: 0; }
+  button:disabled { cursor: not-allowed; }
+  input::placeholder { color: var(--label-2); opacity: 1; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { padding: 0; }
+  dialog { color: var(--label); }
+  dialog::backdrop { background: rgb(0 0 0 / 0.62); }
+}
+
+@layer components {
+  /* Type scale (iOS-like, tuned up for a projected room). */
+  .large-title { font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.025em; text-wrap: balance; }
+  .title-2 { font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+  .title-3 { font-size: 20px; line-height: 25px; font-weight: 650; letter-spacing: -0.015em; }
+  .headline { font-size: 17px; line-height: 22px; font-weight: 600; }
+  .subhead { font-size: 15px; line-height: 20px; }
+  .footnote { font-size: 13px; line-height: 18px; color: var(--label-2); letter-spacing: 0; }
+  .numeral { font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+
+  /* Grouped inset lists. */
+  .group { background: var(--surface); border-radius: 14px; overflow: hidden; }
+  .rows > * + * {
+    background-image: linear-gradient(var(--separator), var(--separator));
+    background-repeat: no-repeat;
+    background-size: calc(100% - var(--sep-inset, 16px)) 1px;
+    background-position: right top;
+  }
+  .rows-icon { --sep-inset: 64px; }
+  .cell { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 16px; min-width: 0; }
+  a.cell, button.cell { width: 100%; text-align: left; transition: background-color 160ms; }
+  a.cell:hover, button.cell:hover { background-color: var(--hover); }
+  .section-title { font-size: 20px; line-height: 25px; font-weight: 700; letter-spacing: -0.015em; margin: 28px 4px 10px; }
+  .group-note { font-size: 13px; line-height: 18px; color: var(--label-2); padding: 8px 16px 0; }
+
+  /* Buttons. */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 10px 18px; border-radius: 12px;
+    background: var(--fill); color: var(--label);
+    font-size: 17px; line-height: 22px; font-weight: 600; text-align: center;
+    transition: transform 160ms var(--ease-ios), background-color 160ms, opacity 160ms;
+  }
+  .btn:hover:not(:disabled) { background-image: linear-gradient(var(--hover), var(--hover)); }
+  .btn:active:not(:disabled) { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.4; }
+  .btn-primary { background: var(--tint); color: var(--on-tint); }
+  .btn-tinted { background: color-mix(in srgb, var(--tint) var(--tint-fill), var(--surface)); color: var(--tint-text); }
+  .btn-review { background: var(--review); color: var(--on-review); }
+  .btn-destructive { color: var(--remove); }
+  .btn-plain { background: none; color: var(--link); padding-inline: 4px; }
+  .btn-plain:hover:not(:disabled) { background-image: none; text-decoration: underline; text-underline-offset: 4px; }
+  .btn-sm { min-height: 36px; padding: 6px 12px; border-radius: 10px; font-size: 15px; line-height: 20px; }
+  .btn-block { width: 100%; }
+
+  /* Fields. */
+  .field-label { display: grid; gap: 6px; min-width: 0; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--label-2); }
+  .field {
+    width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px;
+    border: 0; border-radius: 10px; background: var(--fill); color: var(--label);
+    font-size: 17px; line-height: 22px;
+  }
+  select.field {
+    appearance: none; padding-right: 36px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 10l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 10px center; background-size: 20px;
+  }
+  select.field option { background: var(--surface); color: var(--label); }
+  .field:disabled { opacity: 0.45; cursor: not-allowed; }
+  .field[type='search'] { padding-left: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4 4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 11px center; background-size: 19px; }
+
+  /* Switch: a checkbox drawn as an iOS-style toggle. */
+  .switch {
+    appearance: none; flex-shrink: 0; position: relative; width: 51px; height: 31px; margin: 0;
+    border-radius: 999px; background: var(--surface-3); cursor: pointer;
+    transition: background-color 220ms var(--ease-ios);
+  }
+  .switch::after {
+    content: ''; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%;
+    background: #fff; box-shadow: 0 3px 8px rgb(0 0 0 / 0.2), 0 1px 1px rgb(0 0 0 / 0.16);
+    transition: transform 260ms var(--ease-ios);
+  }
+  .switch:checked { background: var(--tint); }
+  .switch:checked::after { transform: translateX(20px); }
+  .switch:focus-visible { outline-offset: 3px; border-radius: 999px; }
+
+  /* Badges. */
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px; min-height: 24px; padding: 2px 9px; border-radius: 999px;
+    background: var(--fill); color: var(--label-2); font-size: 13px; line-height: 18px; font-weight: 600; white-space: nowrap;
+  }
+  .badge-tint { background: color-mix(in srgb, var(--tint) var(--tint-fill), var(--surface)); color: var(--tint-text); }
+  .badge-review { background: color-mix(in srgb, var(--review) 20%, transparent); color: var(--review); }
+  .badge-remove { background: color-mix(in srgb, var(--remove) 18%, transparent); color: var(--remove); }
+
+  /* Demo focus: the newest or scripted item, held until the presenter moves on. */
+  .demo-focus {
+    border-radius: 14px; outline: 2px solid var(--tint); outline-offset: -2px;
+    background: color-mix(in srgb, var(--tint) 10%, var(--surface));
+    animation: row-in 420ms var(--ease-ios) both;
+  }
+  .demo-focus-review { outline-color: var(--review); background: color-mix(in srgb, var(--review) 10%, var(--surface)); }
+}
+
+/* Projector scale: on large screens the whole stage grows so the back row can read it. */
+@media (min-width: 1700px) and (min-height: 960px) {
+  .stage-scale { zoom: 1.25; height: calc(100dvh / 1.25); }
+}
+
+/* Motion: a completed pass slides in and its count ticks over. */
+@keyframes row-in { from { transform: translateY(-10px); opacity: 0.35; } to { transform: none; opacity: 1; } }
+@keyframes count-tick { from { transform: translateY(35%); opacity: 0.3; } to { transform: none; opacity: 1; } }
+.count-tick { display: inline-block; animation: count-tick 380ms var(--ease-ios) both; }
 
 /* Grocery movement is a visual effect; the pass coordinator owns completion. */
 @keyframes grocery-in {
-  from { transform: translateY(76px) scale(1.1); opacity: .4; }
-  to { transform: translateY(0) scale(1); opacity: 1; }
+  0% { transform: translateY(70px) scale(1.12); opacity: 0.35; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
 }
 @keyframes grocery-out {
-  from { transform: translateY(0) scale(1); opacity: 1; }
-  to { transform: translateY(76px) scale(1.1); opacity: .4; }
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(70px) scale(1.12); opacity: 0.35; }
 }
-.doorway-pass { transform-origin: 150px 108px; animation-fill-mode: both; animation-timing-function: ease-in-out; }
+.doorway-pass { transform-box: fill-box; transform-origin: center; animation-fill-mode: both; animation-timing-function: var(--ease-ios); }
 .doorway-pass-add { animation-name: grocery-in; }
 .doorway-pass-remove { animation-name: grocery-out; }
+@keyframes scan-sweep { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+.scan-sweep { animation: scan-sweep 1300ms linear infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   .doorway-pass { animation-duration: 80ms !important; }
+  .demo-focus, .count-tick { animation: none; }
+  .scan-sweep { animation: none; opacity: 0; }
+  .switch, .switch::after, .btn { transition: none; }
 }

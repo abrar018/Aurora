@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { findItem } from '../../data/catalogue'
 import { useDemoStore } from '../../store/demo'
 import { usePreferences } from '../../store/preferences'
-import { ActionLink, Card, EmptyState, PageHeading, Pill } from '../../components/ui'
+import { ActionLink, Badge, EmptyState, GroceryIcon, Note, PageHeading, SwitchRow } from '../../components/ui'
+import { Icon } from '../../components/Icon'
 import { mealMatches } from './model'
 
 export function Meals() {
@@ -13,14 +14,20 @@ export function Meals() {
   const [message, setMessage] = useState('')
   const ideas = mealMatches(inventory).filter((meal) => !onlyStocked || meal.missing.length === 0)
   return <>
-    <PageHeading eyebrow="Premium demo · meal ideas" title="Start with what’s at home.">Sample ideas matched to the grocery types in your current inventory.</PageHeading>
-    <p className="text-sm opacity-85">These are example ideas, not generated recipes. Recorded counts do not tell us freshness or the quantity left inside a container.</p>
-    <label className="my-5 flex items-start gap-3"><input type="checkbox" className="mt-1 size-5 shrink-0" checked={onlyStocked} onChange={(event) => setOnlyStocked(event.target.checked)} /><span>Only ideas with every listed grocery type at home</span></label>
-    <p role="status" className="text-sm font-semibold">{message}</p>
-    {ideas.length ? ideas.map((meal) => <Card key={meal.id}><Pill>{meal.available.length} of {meal.ingredients.length} grocery types at home</Pill><h2 className="mt-4">{meal.title}</h2><ul className="my-4 space-y-3 text-sm">{meal.ingredients.map((id) => <li key={id} className="flex items-center justify-between gap-3"><span>{findItem(id).name}</span><span className="text-xs font-semibold">{inventory[id] > 0 ? 'At home' : list.includes(id) ? 'On shopping list' : 'Missing'}</span></li>)}</ul>
-      <details><summary className="cursor-pointer text-sm font-bold">View sample preparation</summary><ol className="my-3 list-decimal space-y-3 pl-5 text-sm">{meal.steps.map((step) => <li key={step}>{step}</li>)}</ol></details>
-      {meal.missing.length > 0 && <button className="mt-3" disabled={meal.missing.every((id) => list.includes(id))} onClick={() => { meal.missing.forEach(addToShopping); setMessage(`Missing groceries for ${meal.title} added to your shopping list. Inventory unchanged.`) }}>{meal.missing.every((id) => list.includes(id)) ? 'Missing groceries are listed' : 'Add missing groceries to list'}</button>}
-    </Card>) : <EmptyState title="No matching meal ideas yet.">Show all ideas to see which groceries are missing.</EmptyState>}
-    <div className="mt-6 flex flex-wrap gap-3"><ActionLink to="/shopping">Open shopping list</ActionLink><ActionLink to="/premium">Back to Premium</ActionLink></div>
+    <PageHeading title="Meal ideas">Premium demo. Sample ideas matched to the grocery types in your current inventory.</PageHeading>
+    <div className="group"><SwitchRow checked={onlyStocked} onChange={setOnlyStocked}>Only ideas with every grocery at home</SwitchRow></div>
+    <p className="group-note">These are example ideas, not generated recipes. Recorded counts do not tell us freshness or the quantity left inside a container.</p>
+    <p role="status" className={message ? 'subhead mt-3 flex items-center gap-2 px-1 font-semibold text-tint-text' : 'sr-only'}>{message && <><Icon name="check" size={18} />{message}</>}</p>
+    <div className="mt-4 grid gap-3">{ideas.length ? ideas.map((meal) => {
+      const listed = meal.missing.every((id) => list.includes(id))
+      return <article key={meal.id} className="group">
+        <div className="p-4 pb-2"><Badge tone={meal.missing.length ? 'neutral' : 'tint'}>{meal.available.length} of {meal.ingredients.length} grocery types at home</Badge><h2 className="title-3 mt-2">{meal.title}</h2></div>
+        <ul className="rows rows-icon">{meal.ingredients.map((id) => <li key={id} className="cell min-h-12 py-2"><GroceryIcon item={id} size={32} /><span className="flex-1">{findItem(id).name}</span><span className={`footnote font-semibold ${inventory[id] > 0 ? 'text-tint-text' : list.includes(id) ? 'text-link' : 'text-review'}`}>{inventory[id] > 0 ? 'At home' : list.includes(id) ? 'On shopping list' : 'Missing'}</span></li>)}</ul>
+        <details className="border-t border-separator"><summary className="cell min-h-11 cursor-pointer list-none font-semibold text-link [&::-webkit-details-marker]:hidden">View sample preparation</summary><ol className="subhead list-decimal space-y-2 pr-4 pb-4 pl-9 text-label-2">{meal.steps.map((step) => <li key={step}>{step}</li>)}</ol></details>
+        {meal.missing.length > 0 && <div className="p-4 pt-1"><button className="btn btn-tinted btn-block" disabled={listed} onClick={() => { meal.missing.forEach(addToShopping); setMessage(`Missing groceries for ${meal.title} added to your shopping list. Inventory unchanged.`) }}>{listed ? 'Missing groceries are listed' : <><Icon name="plus" size={18} />Add missing groceries to list</>}</button></div>}
+      </article>
+    }) : <EmptyState title="No matching meal ideas yet." icon="meal">Show all ideas to see which groceries are missing.</EmptyState>}</div>
+    <Note>Ideas are fictional samples for the demo.</Note>
+    <div className="mt-4 grid grid-cols-2 gap-2"><ActionLink to="/shopping">Shopping list</ActionLink><ActionLink to="/premium">Premium</ActionLink></div>
   </>
 }

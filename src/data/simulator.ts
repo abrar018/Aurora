@@ -12,8 +12,8 @@ export const scriptSteps = [
   { title: 'Skip a duplicate.', detail: 'Shopping mode finds milk already at home. No need to buy another.' },
 ] as const
 export const cameraFrames = [
-  { id: 'left', label: 'Left RGB', box: { x: 22, y: 24, width: 42, height: 58 }, skew: -12 },
-  { id: 'right', label: 'Right RGB', box: { x: 36, y: 20, width: 42, height: 58 }, skew: 12 },
+  { id: 'left', label: 'Left RGB', box: { x: 20, y: 30, width: 40, height: 48 }, skew: -12 },
+  { id: 'right', label: 'Right RGB', box: { x: 38, y: 28, width: 40, height: 48 }, skew: 12 },
 ] as const
 export const passTiming = { normal: 1300, reduced: 80 }
 export const resetConfirmations = {

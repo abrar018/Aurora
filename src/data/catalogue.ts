@@ -1,10 +1,10 @@
 export const catalogue = [
-  { id: 'milk', name: 'Milk', category: 'Dairy', unit: 'carton', symbol: '🥛' },
-  { id: 'eggs', name: 'Eggs', category: 'Dairy', unit: 'carton', symbol: '🥚' },
-  { id: 'spinach', name: 'Spinach', category: 'Produce', unit: 'bag', symbol: '🥬' },
-  { id: 'apples', name: 'Apples', category: 'Produce', unit: 'item', symbol: '🍎' },
-  { id: 'yogurt', name: 'Yogurt', category: 'Dairy', unit: 'container', symbol: '🥣' },
-  { id: 'carrots', name: 'Carrots', category: 'Produce', unit: 'bag', symbol: '🥕' },
+  { id: 'milk', name: 'Milk', category: 'Dairy', unit: 'carton' },
+  { id: 'eggs', name: 'Eggs', category: 'Dairy', unit: 'carton' },
+  { id: 'spinach', name: 'Spinach', category: 'Produce', unit: 'bag' },
+  { id: 'apples', name: 'Apples', category: 'Produce', unit: 'item' },
+  { id: 'yogurt', name: 'Yogurt', category: 'Dairy', unit: 'container' },
+  { id: 'carrots', name: 'Carrots', category: 'Produce', unit: 'bag' },
 ] as const
 
 export type ItemId = typeof catalogue[number]['id']

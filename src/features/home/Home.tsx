@@ -1,9 +1,20 @@
+import { Link } from 'react-router'
 import { useDemoStore } from '../../store/demo'
 import { usePreferences } from '../../store/preferences'
-import { ActionLink, Card, PageHeading, Pill } from '../../components/ui'
+import { ActionLink, Group, IconChip, Note, PageHeading, RowLink, Section } from '../../components/ui'
 import { EventRow } from '../../components/EventRow'
 import { usePremium } from '../../store/premium'
 import { premiumPlan } from '../../data/premium'
+import type { IconName } from '../../components/Icon'
+
+type TileProps = { to: string; icon: IconName; tone: 'tint' | 'review' | 'link' | 'neutral'; count: number; label: string; detail: string }
+
+function Tile({ to, icon, tone, count, label, detail }: TileProps) {
+  return <Link to={to} className="group flex min-w-0 flex-col gap-2 p-3 transition-colors hover:bg-surface-2" aria-label={`${label}: ${count} ${detail}`}>
+    <span className="flex items-start justify-between gap-2"><IconChip icon={icon} tone={tone} size={34} /><span key={count} className={`count-tick numeral text-[30px] leading-[34px] font-bold ${tone === 'review' && count > 0 ? 'text-review' : ''}`}>{count}</span></span>
+    <span className="min-w-0"><span className="headline block text-label-2">{label}</span><span className="footnote block truncate">{detail}</span></span>
+  </Link>
+}
 
 export function Home() {
   const { inventory, events } = useDemoStore()
@@ -12,14 +23,21 @@ export function Home() {
   const premium = usePremium((state) => state.tier === 'premium')
   const pending = events.filter((event) => event.status === 'pending').length
   const total = Object.values(inventory).reduce((sum, count) => sum + count, 0)
+  const types = Object.values(inventory).filter((count) => count > 0).length
   return <>
-    <PageHeading eyebrow={name} title="A little less fridge guesswork.">Your shared inventory, ready when you need it.</PageHeading>
-    <section className="my-6 rounded-3xl bg-accent p-6 text-on-accent"><span className="text-sm">At home</span><strong className="my-2 block text-6xl leading-tight">{total}</strong><p className="text-sm">whole items or containers · {Object.values(inventory).filter((count) => count > 0).length} grocery types</p><ActionLink to="/inventory">Open inventory →</ActionLink></section>
-    <Card><div className="flex items-center justify-between gap-3"><h2>{pending === 0 ? 'All caught up.' : `${pending} ${pending === 1 ? 'scan needs' : 'scans need'} a second look.`}</h2><Pill>{pending}</Pill></div><p className="text-sm">Uncertain scans stay out of your counts until reviewed.</p><ActionLink to="/review">{pending ? 'Review scans' : 'Open review queue'}</ActionLink></Card>
-    <Card><h2>Heading to the grocery store?</h2><p className="text-sm">Check what’s at home before adding another. {shoppingCount} {shoppingCount === 1 ? 'item' : 'items'} on your shopping list.</p><ActionLink to="/shopping" primary>Open shopping mode</ActionLink></Card>
-    <div className="mt-7 flex items-center justify-between gap-3"><h2 className="text-lg">Latest activity</h2><ActionLink to="/activity">See all</ActionLink></div>
-    <ul>{events.slice(0, 3).map((event) => <li key={event.id}><EventRow event={event} /></li>)}</ul>
-    <Card><Pill>{premium ? 'Demo Premium active' : 'Optional Premium'}</Pill><h2 className="mt-4">A little more help at home.</h2><p className="text-sm">Expiry alerts, meal ideas and purchase history. ${premiumPlan.monthlyPriceCAD.toFixed(2)} CAD/month · {premiumPlan.demoLabel}.</p><ActionLink to="/premium">{premium ? 'Open Premium' : 'Explore Premium'}</ActionLink></Card>
-    <p className="mt-6 text-xs opacity-85">Demo data only. Processing is designed to stay on the scanner; only item labels would sync. Recognition accuracy remains untested.</p>
+    <PageHeading title={name}>Shared fridge inventory</PageHeading>
+    <div className="grid grid-cols-2 gap-3">
+      <Tile to="/inventory" icon="fridge" tone="tint" count={total} label="At home" detail={`items · ${types} groceries`} />
+      <Tile to="/review" icon="review" tone="review" count={pending} label="Needs review" detail={pending ? 'not counted yet' : 'all caught up'} />
+      <Tile to="/shopping" icon="cart" tone="link" count={shoppingCount} label="Shopping list" detail="check before buying" />
+      <Tile to="/activity" icon="activity" tone="neutral" count={events.length} label="Activity" detail="doorway passes" />
+    </div>
+    <Section title="Latest activity" action={<ActionLink to="/activity" variant="plain" small>See all</ActionLink>}>
+      <Group><>{events.slice(0, 3).map((event) => <li key={event.id}><EventRow event={event} /></li>)}</></Group>
+    </Section>
+    <Section title="Premium">
+      <Group><li><RowLink to="/premium" icon="star" tone="review" title={premium ? 'Demo Premium active' : 'A little more help at home'} detail={`Expiry alerts, meal ideas and purchase history · $${premiumPlan.monthlyPriceCAD.toFixed(2)} CAD/month · ${premiumPlan.demoLabel}`} /></li></Group>
+    </Section>
+    <Note icon="shield">Demo data only. Processing is designed to stay on the scanner; only item labels would sync. Recognition accuracy remains untested.</Note>
   </>
 }
