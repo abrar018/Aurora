@@ -32,7 +32,7 @@ export function Household() {
     </Section>
     <p role="status" className={message ? 'subhead mt-3 flex items-center gap-2 px-1 font-semibold text-tint-text' : 'sr-only'}>{message && <><Icon name="check" size={18} />{message}</>}</p>
     <Section title="Plan">
-      <Group><li><RowLink to="/premium" icon="star" tone="review" title={premium ? 'Demo Premium active' : 'Free shared inventory'} detail={`Optional Premium: $${premiumPlan.monthlyPriceCAD.toFixed(2)} CAD/month · ${premiumPlan.demoLabel}`} trailing={premium ? 'Manage' : 'Explore'} /></li></Group>
+      <Group><li><RowLink to="/premium" icon="star" tone="link" title={premium ? 'Demo Premium active' : 'Free shared inventory'} detail={`Optional Premium: $${premiumPlan.monthlyPriceCAD.toFixed(2)} CAD/month · ${premiumPlan.demoLabel}`} trailing={premium ? 'Manage' : 'Explore'} /></li></Group>
     </Section>
     <Section title="Scanner setup">
       <Group>

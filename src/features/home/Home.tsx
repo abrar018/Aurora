@@ -36,7 +36,7 @@ export function Home() {
       <Group><>{events.slice(0, 3).map((event) => <li key={event.id}><EventRow event={event} /></li>)}</></Group>
     </Section>
     <Section title="Premium">
-      <Group><li><RowLink to="/premium" icon="star" tone="review" title={premium ? 'Demo Premium active' : 'A little more help at home'} detail={`Expiry alerts, meal ideas and purchase history · $${premiumPlan.monthlyPriceCAD.toFixed(2)} CAD/month · ${premiumPlan.demoLabel}`} /></li></Group>
+      <Group><li><RowLink to="/premium" icon="star" tone="link" title={premium ? 'Demo Premium active' : 'A little more help at home'} detail={`Expiry alerts, meal ideas and purchase history · $${premiumPlan.monthlyPriceCAD.toFixed(2)} CAD/month · ${premiumPlan.demoLabel}`} /></li></Group>
     </Section>
     <Note icon="shield">Demo data only. Processing is designed to stay on the scanner; only item labels would sync. Recognition accuracy remains untested.</Note>
   </>

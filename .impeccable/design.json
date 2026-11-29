@@ -1,0 +1,519 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T01:00:00Z",
+  "title": "Design System: ShelfSense",
+  "extensions": {
+    "colorMeta": {
+      "at-home-green": {
+        "role": "primary",
+        "displayName": "At-Home Green",
+        "canonical": "#30d158",
+        "lightTheme": "#248a3d",
+        "lightThemeText": "#145a24",
+        "tonalRamp": [
+          "#0a2e14",
+          "#114a21",
+          "#18672e",
+          "#20873c",
+          "#28a94a",
+          "#30d158",
+          "#7fe39a",
+          "#c9f4d4"
+        ]
+      },
+      "review-orange": {
+        "role": "secondary",
+        "displayName": "Review Orange",
+        "canonical": "#ff9f0a",
+        "lightTheme": "#c24e00",
+        "tonalRamp": [
+          "#3a2100",
+          "#5c3500",
+          "#824b00",
+          "#a96200",
+          "#d27c00",
+          "#ff9f0a",
+          "#ffc463",
+          "#ffe7bf"
+        ]
+      },
+      "remove-red": {
+        "role": "secondary",
+        "displayName": "Remove Red",
+        "canonical": "#ff6961",
+        "lightTheme": "#d70015",
+        "tonalRamp": [
+          "#3d0a08",
+          "#640f0d",
+          "#8e1714",
+          "#b9201c",
+          "#e33a33",
+          "#ff6961",
+          "#ffa29d",
+          "#ffdcda"
+        ]
+      },
+      "link-blue": {
+        "role": "tertiary",
+        "displayName": "Link Blue",
+        "canonical": "#5eb1ff",
+        "lightTheme": "#0050d8",
+        "tonalRamp": [
+          "#04213f",
+          "#073566",
+          "#0b4b8f",
+          "#1265ba",
+          "#2b86e3",
+          "#5eb1ff",
+          "#9ccfff",
+          "#d9edff"
+        ]
+      },
+      "member-1": {
+        "role": "tertiary",
+        "displayName": "Member One Blue",
+        "canonical": "#5eb1ff",
+        "lightTheme": "#0050d8",
+        "tonalRamp": [
+          "#04213f",
+          "#073566",
+          "#0b4b8f",
+          "#1265ba",
+          "#2b86e3",
+          "#5eb1ff",
+          "#9ccfff",
+          "#d9edff"
+        ]
+      },
+      "member-2": {
+        "role": "tertiary",
+        "displayName": "Member Two Violet",
+        "canonical": "#d38cff",
+        "lightTheme": "#8944ab",
+        "tonalRamp": [
+          "#2c0d3d",
+          "#461663",
+          "#62228a",
+          "#7f33b0",
+          "#a556dc",
+          "#d38cff",
+          "#e6bcff",
+          "#f6e6ff"
+        ]
+      },
+      "stage": {
+        "role": "neutral",
+        "displayName": "Projector Stage",
+        "canonical": "#111113",
+        "lightTheme": "#e3e3e8",
+        "tonalRamp": [
+          "#08080a",
+          "#111113",
+          "#1c1c1e",
+          "#2c2c2e",
+          "#48484a",
+          "#8e8e93",
+          "#c7c7cc",
+          "#e3e3e8"
+        ]
+      },
+      "true-black": {
+        "role": "neutral",
+        "displayName": "True Black Ground",
+        "canonical": "#000000",
+        "lightTheme": "#f2f2f7",
+        "tonalRamp": [
+          "#000000",
+          "#111113",
+          "#1c1c1e",
+          "#2c2c2e",
+          "#48484a",
+          "#8e8e93",
+          "#c7c7cc",
+          "#f2f2f7"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Grouped Surface",
+        "canonical": "#1c1c1e",
+        "lightTheme": "#ffffff",
+        "tonalRamp": [
+          "#000000",
+          "#1c1c1e",
+          "#2c2c2e",
+          "#3a3a3c",
+          "#48484a",
+          "#8e8e93",
+          "#d1d1d6",
+          "#ffffff"
+        ]
+      },
+      "surface-2": {
+        "role": "neutral",
+        "displayName": "Nested Well",
+        "canonical": "#2c2c2e",
+        "lightTheme": "#e9e9ee"
+      },
+      "surface-3": {
+        "role": "neutral",
+        "displayName": "Raised Control",
+        "canonical": "#3a3a3c",
+        "lightTheme": "#d1d1d6"
+      },
+      "fill": {
+        "role": "neutral",
+        "displayName": "Translucent Fill",
+        "canonical": "rgb(118 118 128 / 0.26)",
+        "lightTheme": "rgb(118 118 128 / 0.14)"
+      },
+      "label": {
+        "role": "neutral",
+        "displayName": "Label",
+        "canonical": "#ffffff",
+        "lightTheme": "#000000"
+      },
+      "label-2": {
+        "role": "neutral",
+        "displayName": "Secondary Label",
+        "canonical": "rgb(235 235 245 / 0.7)",
+        "lightTheme": "rgb(60 60 67 / 0.8)"
+      },
+      "label-3": {
+        "role": "neutral",
+        "displayName": "Tertiary Label",
+        "canonical": "rgb(235 235 245 / 0.42)",
+        "lightTheme": "rgb(60 60 67 / 0.5)"
+      },
+      "separator": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgb(84 84 88 / 0.62)",
+        "lightTheme": "rgb(60 60 67 / 0.24)"
+      },
+      "bezel": {
+        "role": "neutral",
+        "displayName": "Phone Bezel",
+        "canonical": "#2c2c2e",
+        "lightTheme": "#1c1c1e"
+      },
+      "camera-feed": {
+        "role": "neutral",
+        "displayName": "Camera Feed",
+        "canonical": "#0c0d0e",
+        "lightTheme": "#141517"
+      },
+      "feed-review-text": {
+        "role": "tertiary",
+        "displayName": "Feed Review Amber",
+        "canonical": "#ffb340",
+        "fixed": true,
+        "purpose": "Low/review status text on the always-dark camera feed; literal, not themed."
+      },
+      "feed-confirmed-text": {
+        "role": "tertiary",
+        "displayName": "Feed Confirmed Green",
+        "canonical": "#5fe08a",
+        "fixed": true,
+        "purpose": "High/confirmed status text on the camera feed; literal, not themed."
+      },
+      "feed-pill": {
+        "role": "neutral",
+        "displayName": "Feed Pill",
+        "canonical": "rgb(0 0 0 / 0.75)",
+        "fixed": true,
+        "purpose": "Pill behind feed status text."
+      },
+      "feed-label": {
+        "role": "neutral",
+        "displayName": "Feed Label",
+        "canonical": "#ffffff",
+        "fixed": true,
+        "purpose": "Camera captions (85%) and food glyphs (90%) on the feed."
+      }
+    },
+    "typographyMeta": {
+      "large-title": {
+        "displayName": "Large Title",
+        "purpose": "One per screen: the tab's noun or the household name; the simulator headline."
+      },
+      "title-2": {
+        "displayName": "Title 2",
+        "purpose": "Sheet and dialog titles."
+      },
+      "title-3": {
+        "displayName": "Title 3",
+        "purpose": "Section titles above groups, story card and drawer titles."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Row titles, button labels, tile labels, legends."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default running text at projected-room size."
+      },
+      "subhead": {
+        "displayName": "Subhead",
+        "purpose": "Secondary lines, row metadata, small buttons, segmented options."
+      },
+      "footnote": {
+        "displayName": "Footnote",
+        "purpose": "Details, timestamps, group notes, honest-uncertainty notes, field labels."
+      },
+      "tab-label": {
+        "displayName": "Tab Label",
+        "purpose": "Tab bar labels only."
+      },
+      "count-numeral": {
+        "displayName": "Count Numeral",
+        "purpose": "Status tile counts; tabular so ticks never shift."
+      },
+      "stage": {
+        "displayName": "Stage",
+        "purpose": "Simulator text at xl for projector legibility: camera status pills, the camera band label."
+      },
+      "stage-sm": {
+        "displayName": "Stage Small",
+        "purpose": "Simulator text at xl: camera captions, bounding-box labels, doorway direction badge."
+      }
+    },
+    "shadows": [
+      {
+        "name": "device-lift",
+        "value": "0 30px 70px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.4)",
+        "lightValue": "0 30px 60px rgb(20 20 40 / 0.22), 0 2px 6px rgb(20 20 40 / 0.12)",
+        "purpose": "Phone bezel and modal dialogs only."
+      },
+      {
+        "name": "segment-thumb",
+        "value": "0 2px 6px rgb(0 0 0 / 0.18)",
+        "purpose": "Selected segment of a segmented control."
+      },
+      {
+        "name": "switch-knob",
+        "value": "0 3px 8px rgb(0 0 0 / 0.2), 0 1px 1px rgb(0 0 0 / 0.16)",
+        "purpose": "Switch knob."
+      },
+      {
+        "name": "scrim",
+        "value": "rgb(0 0 0 / 0.62)",
+        "purpose": "Dialog backdrop."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-ios",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "The single easing curve for state changes and entrances."
+      },
+      {
+        "name": "press",
+        "value": "160ms ease-ios, scale(0.98)",
+        "purpose": "Button press, background and hover washes."
+      },
+      {
+        "name": "switch",
+        "value": "220ms track / 260ms knob, ease-ios",
+        "purpose": "Switch toggle."
+      },
+      {
+        "name": "row-in",
+        "value": "420ms ease-ios, translateY(-10px) + opacity 0.35 to rest",
+        "purpose": "Demo-focus row sliding into its grouped list."
+      },
+      {
+        "name": "count-tick",
+        "value": "380ms ease-ios, translateY(35%) + opacity 0.3 to rest",
+        "purpose": "Status tile count ticking over."
+      },
+      {
+        "name": "doorway-pass",
+        "value": "grocery-in / grocery-out keyframes on ease-ios, 70px travel with 1.12 scale",
+        "purpose": "Simulator doorway animation; 80ms under reduced motion."
+      },
+      {
+        "name": "scan-sweep",
+        "value": "1300ms linear infinite",
+        "purpose": "Camera tile sweep; hidden under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "min",
+        "value": "360px"
+      },
+      {
+        "name": "md",
+        "value": "768px",
+        "purpose": "Stage grid and phone bezel appear; simulator leaves the drawer."
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px",
+        "purpose": "Manual-pass form becomes one row."
+      },
+      {
+        "name": "2xl",
+        "value": "1536px",
+        "purpose": "Wider phone column and larger simulator spacing."
+      },
+      {
+        "name": "projector",
+        "value": "min-width 1700px and min-height 960px",
+        "purpose": "Whole stage zooms 1.25."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single filled green action per view (Play demo, Next, Continue).",
+      "html": "<button class=\"ds-btn ds-btn-primary\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 5.2v13.6L18.8 12z\" fill=\"currentColor\"/></svg>Play demo</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px; border: 0; border-radius: 12px; background: var(--fill, rgb(118 118 128 / 0.26)); color: var(--label, #fff); font: 600 17px/22px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; letter-spacing: -0.01em; cursor: pointer; transition: transform 160ms cubic-bezier(0.32, 0.72, 0, 1), background-color 160ms; } .ds-btn:hover { background-image: linear-gradient(rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.07)); } .ds-btn:active { transform: scale(0.98); } .ds-btn:focus-visible { outline: 3px solid var(--link, #5eb1ff); outline-offset: 2px; } .ds-btn-primary { background: var(--tint, #30d158); color: var(--on-tint, #000); }"
+    },
+    {
+      "name": "Tinted Button",
+      "kind": "button",
+      "refersTo": "button-tinted",
+      "description": "Secondary positive action: green mixed into the surface with green text.",
+      "html": "<button class=\"ds-btn-tinted\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2.5\"/><path d=\"M8.5 7 10 4.5h4L15.5 7\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.4\"/></svg>Simulate pass</button>",
+      "css": ".ds-btn-tinted { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; border: 0; border-radius: 12px; background: color-mix(in srgb, var(--tint, #30d158) 17%, var(--surface, #1c1c1e)); color: var(--tint-text, #30d158); font: 600 17px/22px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; cursor: pointer; transition: transform 160ms cubic-bezier(0.32, 0.72, 0, 1); } .ds-btn-tinted:hover { background-image: linear-gradient(rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.07)); } .ds-btn-tinted:active { transform: scale(0.98); } .ds-btn-tinted:focus-visible { outline: 3px solid var(--link, #5eb1ff); outline-offset: 2px; }"
+    },
+    {
+      "name": "Review Button",
+      "kind": "button",
+      "refersTo": "button-review",
+      "description": "Small orange button that opens a pending review; only where something is uncounted.",
+      "html": "<button class=\"ds-btn-review\">Review</button>",
+      "css": ".ds-btn-review { min-height: 36px; padding: 6px 12px; border: 0; border-radius: 10px; background: var(--review, #ff9f0a); color: var(--on-review, #000); font: 600 15px/20px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; cursor: pointer; transition: transform 160ms cubic-bezier(0.32, 0.72, 0, 1); } .ds-btn-review:active { transform: scale(0.98); } .ds-btn-review:focus-visible { outline: 3px solid var(--link, #5eb1ff); outline-offset: 2px; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Translucent filled select or text field, no stroke.",
+      "html": "<label class=\"ds-field-label\">Grocery<input class=\"ds-field\" value=\"Milk\"></label>",
+      "css": ".ds-field-label { display: grid; gap: 6px; font: 500 13px/18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--label-2, rgb(235 235 245 / 0.7)); } .ds-field { min-height: 44px; padding: 10px 12px; border: 0; border-radius: 10px; background: var(--fill, rgb(118 118 128 / 0.26)); color: var(--label, #fff); font: 400 17px/22px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; } .ds-field:focus-visible { outline: 3px solid var(--link, #5eb1ff); outline-offset: 2px; }"
+    },
+    {
+      "name": "Badges",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Pill status chips: recorded, needs review, neutral.",
+      "html": "<span class=\"ds-badge ds-badge-tint\">Recorded</span> <span class=\"ds-badge ds-badge-review\">Needs review · not counted</span> <span class=\"ds-badge\">Demo</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; gap: 5px; min-height: 24px; padding: 2px 9px; border-radius: 999px; background: var(--fill, rgb(118 118 128 / 0.26)); color: var(--label-2, rgb(235 235 245 / 0.7)); font: 600 13px/18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; white-space: nowrap; } .ds-badge-tint { background: color-mix(in srgb, var(--tint, #30d158) 17%, var(--surface, #1c1c1e)); color: var(--tint-text, #30d158); } .ds-badge-review { background: color-mix(in srgb, var(--review, #ff9f0a) 20%, transparent); color: var(--review, #ff9f0a); }"
+    },
+    {
+      "name": "Grouped List",
+      "kind": "card",
+      "refersTo": "group",
+      "description": "Grouped inset list with icon-inset hairlines and tinted grocery glyph tiles.",
+      "html": "<ul class=\"ds-group\"><li class=\"ds-cell\"><span class=\"ds-glyph\"><svg width=\"23\" height=\"23\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3.5v12m0 0-4.5-4.5m4.5 4.5 4.5-4.5M5 20.5h14\"/></svg></span><span class=\"ds-cell-text\">Milk<small>Dairy</small></span><b>2</b></li><li class=\"ds-cell\"><span class=\"ds-glyph\"><svg width=\"23\" height=\"23\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></span><span class=\"ds-cell-text\">Eggs<small>Dairy</small></span><b>1</b></li></ul>",
+      "css": ".ds-group { list-style: none; margin: 0; padding: 0; background: var(--surface, #1c1c1e); border-radius: 14px; overflow: hidden; color: var(--label, #fff); font: 400 17px/22px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; } .ds-cell { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 16px; transition: background-color 160ms; } .ds-cell:hover { background: rgb(255 255 255 / 0.07); } .ds-cell + .ds-cell { background-image: linear-gradient(var(--separator, rgb(84 84 88 / 0.62)), var(--separator, rgb(84 84 88 / 0.62))); background-repeat: no-repeat; background-size: calc(100% - 64px) 1px; background-position: right top; } .ds-glyph { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; color: var(--link, #5eb1ff); background: color-mix(in srgb, var(--link, #5eb1ff) 15%, var(--surface-2, #2c2c2e)); } .ds-cell-text { flex: 1; font-weight: 600; } .ds-cell-text small { display: block; font: 400 13px/18px inherit; color: var(--label-2, rgb(235 235 245 / 0.7)); } .ds-cell b { font-variant-numeric: tabular-nums; font-size: 20px; }"
+    },
+    {
+      "name": "Status Tile",
+      "kind": "custom",
+      "description": "Reminders smart-list tile: circular hue chip, tabular count, label and footnote.",
+      "html": "<a class=\"ds-tile\" href=\"#\"><span class=\"ds-tile-top\"><span class=\"ds-chip\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.4a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.2-2.5 3.9\"/></svg></span><span class=\"ds-count\">1</span></span><span class=\"ds-tile-label\">Needs review</span><span class=\"ds-tile-detail\">not counted yet</span></a>",
+      "css": ".ds-tile { display: flex; flex-direction: column; gap: 2px; width: 170px; padding: 12px; border-radius: 14px; background: var(--surface, #1c1c1e); color: var(--label, #fff); text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; transition: background-color 160ms; } .ds-tile:hover { background: var(--surface-2, #2c2c2e); } .ds-tile:focus-visible { outline: 3px solid var(--link, #5eb1ff); outline-offset: 2px; } .ds-tile-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; } .ds-chip { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--review, #ff9f0a); color: var(--on-review, #000); } .ds-count { font: 700 30px/34px inherit; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--review, #ff9f0a); } .ds-tile-label { font: 600 17px/22px inherit; color: var(--label-2, rgb(235 235 245 / 0.7)); } .ds-tile-detail { font: 400 13px/18px inherit; color: var(--label-2, rgb(235 235 245 / 0.7)); }"
+    },
+    {
+      "name": "Tab Bar",
+      "kind": "nav",
+      "description": "Five-column tab bar over a hairline; active tab in green.",
+      "html": "<nav class=\"ds-tabs\"><a class=\"ds-tab ds-tab-active\" href=\"#\"><svg width=\"25\" height=\"25\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"><path d=\"M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z\"/></svg>Home</a><a class=\"ds-tab\" href=\"#\"><svg width=\"25\" height=\"25\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"><rect x=\"5.5\" y=\"2.5\" width=\"13\" height=\"19\" rx=\"2.5\"/><path d=\"M5.5 9.5h13M9 5.5v1.5M9 12.5v3\"/></svg>Inventory</a><a class=\"ds-tab\" href=\"#\"><svg width=\"25\" height=\"25\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><path d=\"M7 4.5v14m0 0-3.2-3.2M7 18.5l3.2-3.2M17 19.5v-14m0 0-3.2 3.2M17 5.5l3.2 3.2\"/></svg>Activity</a></nav>",
+      "css": ".ds-tabs { display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px 4px 4px; border-top: 1px solid var(--separator, rgb(84 84 88 / 0.62)); background: var(--bg, #000); width: 320px; } .ds-tab { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 48px; justify-content: center; border-radius: 8px; color: var(--label-2, rgb(235 235 245 / 0.7)); font: 500 12px/16px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; text-decoration: none; transition: color 160ms; } .ds-tab:hover { color: var(--label, #fff); } .ds-tab:focus-visible { outline: 3px solid var(--link, #5eb1ff); outline-offset: 2px; } .ds-tab-active { color: var(--tint-text, #30d158); }"
+    },
+    {
+      "name": "Demo Focus",
+      "kind": "custom",
+      "description": "Signature: the newest or scripted row held in a hue-washed inset outline while it slides in.",
+      "html": "<div class=\"ds-focus\"><div class=\"ds-focus-row\"><strong>Yogurt</strong><span class=\"ds-focus-dir\">Into fridge</span></div></div>",
+      "css": ".ds-focus { border-radius: 14px; outline: 2px solid var(--tint, #30d158); outline-offset: -2px; background: color-mix(in srgb, var(--tint, #30d158) 10%, var(--surface, #1c1c1e)); color: var(--label, #fff); font: 400 17px/22px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; animation: ds-row-in 420ms cubic-bezier(0.32, 0.72, 0, 1) both; } .ds-focus-row { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; } .ds-focus-dir { color: var(--tint-text, #30d158); font: 600 15px/20px inherit; } @keyframes ds-row-in { from { transform: translateY(-10px); opacity: 0.35; } to { transform: none; opacity: 1; } } @media (prefers-reduced-motion: reduce) { .ds-focus { animation: none; } }"
+    },
+    {
+      "name": "Switch",
+      "kind": "input",
+      "refersTo": "switch",
+      "description": "Checkbox drawn as an iOS toggle; green when on.",
+      "html": "<input type=\"checkbox\" role=\"switch\" class=\"ds-switch\" checked aria-label=\"Expiry alerts\">",
+      "css": ".ds-switch { appearance: none; position: relative; width: 51px; height: 31px; margin: 0; border-radius: 999px; background: var(--surface-3, #3a3a3c); cursor: pointer; transition: background-color 220ms cubic-bezier(0.32, 0.72, 0, 1); } .ds-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 3px 8px rgb(0 0 0 / 0.2), 0 1px 1px rgb(0 0 0 / 0.16); transition: transform 260ms cubic-bezier(0.32, 0.72, 0, 1); } .ds-switch:checked { background: var(--tint, #30d158); } .ds-switch:checked::after { transform: translateX(20px); } .ds-switch:focus-visible { outline: 3px solid var(--link, #5eb1ff); outline-offset: 3px; }"
+    },
+    {
+      "name": "Camera Tile",
+      "kind": "custom",
+      "description": "Always-dark mock camera feed with a fixed feed palette; food and bounding boxes only.",
+      "html": "<div class=\"ds-feed\"><span class=\"ds-feed-cap\">Left RGB · on device</span><div class=\"ds-bbox\"><span class=\"ds-bbox-tab\">Milk</span></div><span class=\"ds-feed-pill\">High · demo input</span></div>",
+      "css": ".ds-feed { position: relative; display: flex; flex-direction: column; width: 320px; height: 120px; border-radius: 10px; background: var(--feed, #0c0d0e); color: #fff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; overflow: hidden; } .ds-feed-cap { padding: 6px 8px 0; font: 600 15px/20px inherit; color: rgb(255 255 255 / 0.85); } .ds-bbox { position: absolute; left: 22%; top: 28%; width: 44%; height: 36%; border: 2px solid var(--tint, #30d158); border-radius: 6px; } .ds-bbox-tab { position: absolute; bottom: 100%; left: -2px; margin-bottom: 1px; padding: 0 6px; border-radius: 4px; background: var(--tint, #30d158); color: var(--on-tint, #000); font: 600 15px/20px inherit; } .ds-feed-pill { position: absolute; right: 6px; bottom: 6px; padding: 0 8px; border-radius: 999px; background: rgb(0 0 0 / 0.75); color: #5fe08a; font: 600 16px/22px inherit; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The App That Already Ships",
+    "overview": "ShelfSense is dressed as the category standard: a calm, native-grade household app held to Apple Home / Reminders craft. A true-black ground carries elevated grouped surfaces, hairline separators, a system font on an iOS-like scale, and one green tint. Credibility comes from precision, not novelty: nothing on screen is chrome for its own sake, and every colour other than neutral carries a state.\n\nThe system has two faces that share one token set. The phone app (left) is dense, grouped and native. The simulator (right) is an inspector: a large title, the four-step story card with its filled green Play demo, one group holding the doorway drawing and two dark camera tiles, and a row of standard select controls. Dark is the default and the projected theme; light is a grouped-light mirror tuned to the same AA targets, switched by `data-theme`.\n\nMotion is a single signature, not decoration: a completed pass slides its row into the grouped list while the count tile ticks over, and a review item holds an orange outline until resolved. All of it rides one easing curve and collapses under reduced motion.",
+    "keyCharacteristics": [
+      "True-black app ground, near-black stage, grouped inset surfaces with hairline separators.",
+      "One green tint for primary actions and \"at home\"; orange only for review; red only for removals.",
+      "System font stack on an iOS-like ramp, tuned up for a projected room (17px body).",
+      "Monochrome authored line glyphs (24px grid, 1.8 stroke) in tinted squares or circles. No emoji.",
+      "Continuous radii from 10px (fields) through 14px (groups) to 44px (phone bezel).",
+      "One easing curve, `cubic-bezier(0.32, 0.72, 0, 1)`, for every state and entrance."
+    ],
+    "rules": [
+      {
+        "name": "The One Meaning Per Hue Rule",
+        "body": "Green means done or at home, orange means waiting for review, red means leaving or destructive. Blue is the one non-state hue: links, focus, the shopping list, non-produce glyphs and member one. A state hue never appears in a role that is not its own.",
+        "section": "colors"
+      },
+      {
+        "name": "The Orange Is Earned Rule",
+        "body": "Orange appears only where something is uncounted and waiting on a person. With an empty queue, the screen carries no orange at all.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tint-Mix Rule",
+        "body": "Soft coloured fills are always `color-mix` of the hue into the surface (10–20%), never a separate pastel token, so both themes stay in key.",
+        "section": "colors"
+      },
+      {
+        "name": "The Noun Title Rule",
+        "body": "A screen's large title is the tab's noun or the household's name. No eyebrow, kicker or label above it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Count Rule",
+        "body": "Every count and timestamp uses tabular numerals so a ticking count never shifts its neighbours.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Group Rule",
+        "body": "Groups, cards and tiles never cast shadows. If a container needs separation, it moves one surface step.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep one filled green button per screen or panel and let gray carry everything else.",
+      "Do use orange only for uncounted, waiting-on-a-person states, and let it disappear when the queue is empty.",
+      "Do build soft fills as `color-mix` of the hue into the surface (10–20%).",
+      "Do draw every icon from the authored 24px, 1.8-stroke line set, and set groceries in tinted rounded squares.",
+      "Do run every transition on `cubic-bezier(0.32, 0.72, 0, 1)` and make it instant under `prefers-reduced-motion`.",
+      "Do keep body copy at 17px and footnotes at 13px minimum; the room reads from the back.",
+      "Do check every new pairing for AA in both the dark and the grouped-light theme."
+    ],
+    "donts": [
+      "Don't use emoji, illustrated mascots or novelty chrome anywhere.",
+      "Don't put an eyebrow, kicker or label above a screen title.",
+      "Don't add shadows to groups, tiles or cards; step the surface instead.",
+      "Don't show confidence as a number, percentage or meter; the only confidence vocabulary is high/low with green/orange.",
+      "Don't give a household member more than one colour; each member keeps one fixed circle wash everywhere.",
+      "Don't stroke groups, tiles or cards; between rows, use the inset hairline."
+    ]
+  }
+}
