@@ -109,14 +109,14 @@ test('scan entry point integrates inventory, review, persistence and unavailable
     assert.equal(useDemoStore.getState().inventory.milk, 2)
     const id = simulateScan({ ...scan, confidence: 'low' })
     useDemoStore.getState().resolveReview(id, 'yogurt')
-    const snapshot = values.get('shelfsense-demo')!
+    const snapshot = values.get('aurora-demo')!
     useDemoStore.getState().resetDemo()
-    values.set('shelfsense-demo', snapshot)
+    values.set('aurora-demo', snapshot)
     await useDemoStore.persist.rehydrate()
     assert.equal(useDemoStore.getState().inventory.yogurt, 1)
-    values.set('shelfsense-demo', JSON.stringify({ state: { inventory: {} }, version: 1 }))
+    values.set('aurora-demo', JSON.stringify({ state: { inventory: {} }, version: 1 }))
     useDemoStore.getState().resetDemo()
-    values.set('shelfsense-demo', JSON.stringify({ state: { inventory: {} }, version: 1 }))
+    values.set('aurora-demo', JSON.stringify({ state: { inventory: {} }, version: 1 }))
     await useDemoStore.persist.rehydrate()
     assert.equal(useDemoStore.getState().inventory.milk, 1)
     Object.defineProperty(globalThis, 'localStorage', { configurable: true, get() { throw new Error('Blocked') } })

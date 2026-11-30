@@ -49,7 +49,7 @@ export const usePremium = create<PremiumStore>()(persist(
     },
   }),
   {
-    name: 'shelfsense-premium', version: 1,
+    name: 'aurora-premium', version: 1,
     storage: createJSONStorage(() => browserStorage),
     partialize: ({ tier, alertsEnabled, dates, purchases }) => ({ tier, alertsEnabled, dates, purchases }),
     merge: (saved, current) => isPremiumData(saved)

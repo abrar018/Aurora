@@ -1,4 +1,4 @@
-# ShelfSense — Frontend Demo
+# Aurora — Frontend Demo
 
 Frontend-only demo of the ENGG 525 (Fall 2026, Group 7) fridge scanner venture. The source of truth for the product is `ENGG525_Final_Report.docx` in the repo root. Check it before inventing product behaviour, numbers or claims.
 
@@ -74,9 +74,9 @@ The scripted demo story must always work end to end:
 
 ## Open decisions (update this list when resolved)
 
-- Final product name: "ShelfSense" is the working name.
 - Whether Phase 5 (landing page) is in scope.
 
 ## Resolved decisions
 
+- **Product name (2026-11-30): Aurora.**
 - **Presentation format (2026-11-28): projector split-screen.** The desktop demo stage is the primary target and must fit 1280×720 and 1920×1080 without page scrolling, readable from the back of a room. The 360 px mobile drawer must keep working but may be simpler.

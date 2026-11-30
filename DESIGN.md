@@ -1,5 +1,5 @@
 ---
-name: ShelfSense
+name: Aurora
 description: A calm, native-grade household fridge inventory, demoed beside its scanner simulator on a projector.
 colors:
   stage: "#111113"
@@ -184,13 +184,13 @@ components:
     backgroundColor: "{colors.at-home-green}"
 ---
 
-# Design System: ShelfSense
+# Design System: Aurora
 
 ## Overview
 
 **Creative North Star: "The App That Already Ships"**
 
-ShelfSense is dressed as the category standard: a calm, native-grade household app held to Apple Home / Reminders craft. A true-black ground carries elevated grouped surfaces, hairline separators, a system font on an iOS-like scale, and one green tint. Credibility comes from precision, not novelty: nothing on screen is chrome for its own sake, and every colour other than neutral carries a state.
+Aurora is dressed as the category standard: a calm, native-grade household app held to Apple Home / Reminders craft. A true-black ground carries elevated grouped surfaces, hairline separators, a system font on an iOS-like scale, and one green tint. Credibility comes from precision, not novelty: nothing on screen is chrome for its own sake, and every colour other than neutral carries a state.
 
 The system has two faces that share one token set. The phone app (left) is dense, grouped and native. The simulator (right) is an inspector: a large title, the four-step story card with its filled green Play demo, one group holding the doorway drawing and two dark camera tiles, and a row of standard select controls. Dark is the default and the projected theme; light is a grouped-light mirror tuned to the same AA targets, switched by `data-theme`.
 

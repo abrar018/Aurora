@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-11-29T01:00:00Z",
-  "title": "Design System: ShelfSense",
+  "title": "Design System: Aurora",
   "extensions": {
     "colorMeta": {
       "at-home-green": {
@@ -457,7 +457,7 @@
   ],
   "narrative": {
     "northStar": "The App That Already Ships",
-    "overview": "ShelfSense is dressed as the category standard: a calm, native-grade household app held to Apple Home / Reminders craft. A true-black ground carries elevated grouped surfaces, hairline separators, a system font on an iOS-like scale, and one green tint. Credibility comes from precision, not novelty: nothing on screen is chrome for its own sake, and every colour other than neutral carries a state.\n\nThe system has two faces that share one token set. The phone app (left) is dense, grouped and native. The simulator (right) is an inspector: a large title, the four-step story card with its filled green Play demo, one group holding the doorway drawing and two dark camera tiles, and a row of standard select controls. Dark is the default and the projected theme; light is a grouped-light mirror tuned to the same AA targets, switched by `data-theme`.\n\nMotion is a single signature, not decoration: a completed pass slides its row into the grouped list while the count tile ticks over, and a review item holds an orange outline until resolved. All of it rides one easing curve and collapses under reduced motion.",
+    "overview": "Aurora is dressed as the category standard: a calm, native-grade household app held to Apple Home / Reminders craft. A true-black ground carries elevated grouped surfaces, hairline separators, a system font on an iOS-like scale, and one green tint. Credibility comes from precision, not novelty: nothing on screen is chrome for its own sake, and every colour other than neutral carries a state.\n\nThe system has two faces that share one token set. The phone app (left) is dense, grouped and native. The simulator (right) is an inspector: a large title, the four-step story card with its filled green Play demo, one group holding the doorway drawing and two dark camera tiles, and a row of standard select controls. Dark is the default and the projected theme; light is a grouped-light mirror tuned to the same AA targets, switched by `data-theme`.\n\nMotion is a single signature, not decoration: a completed pass slides its row into the grouped list while the count tile ticks over, and a review item holds an orange outline until resolved. All of it rides one easing curve and collapses under reduced motion.",
     "keyCharacteristics": [
       "True-black app ground, near-black stage, grouped inset surfaces with hairline separators.",
       "One green tint for primary actions and \"at home\"; orange only for review; red only for removals.",

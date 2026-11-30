@@ -13,7 +13,7 @@ web
 
 ## Product Purpose
 
-ShelfSense is a frontend-only demo of a retrofit fridge scanner. A band mounts on the top front of an existing fridge. Two wide-angle RGB cameras at its ends face inward toward the doorway, and an on-device processor (Raspberry Pi 5 + AI HAT+) records each completed **add** or **remove** once. Only item labels sync to a shared household inventory in a mobile app.
+Aurora is a frontend-only demo of a retrofit fridge scanner. A band mounts on the top front of an existing fridge. Two wide-angle RGB cameras at its ends face inward toward the doorway, and an on-device processor (Raspberry Pi 5 + AI HAT+) records each completed **add** or **remove** once. Only item labels sync to a shared household inventory in a mobile app.
 
 For this artifact, success means the scripted four-step story runs end to end in front of an audience:
 
@@ -45,11 +45,11 @@ The proposed distinction, from report §5: an adjustable retrofit band with two 
 - Out of scope: item freshness, remaining volume, universal recognition.
 - Mock commerce (Premium upgrade, any pre-order) must be labelled "Demo — no charge" and never collect card details.
 - Stack (already in the codebase): Vite + React + strict TypeScript, Tailwind with CSS-variable tokens (light and dark), Zustand, React Router, static build. Dependencies are kept minimal with exact pinned versions.
-- Open: the final product name ("ShelfSense" is the working name), and whether a pitch landing page with a mock $25 refundable pre-order (Phase 5) is in scope.
+- Open: whether a pitch landing page with a mock $25 refundable pre-order (Phase 5) is in scope.
 
 ## Brand Commitments
 
-- Working name: ShelfSense (not final).
+- Product name: Aurora (decided 2026-11-30).
 - Voice: warm and friendly, like a helpful housemate, but always honest about uncertainty. Low-confidence events are presented as something to check, never hidden or overstated.
 - No real brands: no competitor names or logos (Smarter FoodCam, Samsung) and no retailer or brand logos in the product UI. Grocery items use generic names.
 

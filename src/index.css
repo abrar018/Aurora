@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 /*
-  ShelfSense design tokens. Dark is the projected theme and the default;
+  Aurora design tokens. Dark is the projected theme and the default;
   light mirrors it at the same contrast targets (WCAG AA).
 */
 :root,

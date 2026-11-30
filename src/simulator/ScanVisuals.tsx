@@ -44,6 +44,5 @@ export function ScanVisuals() {
         </div>)}
       </div>
     </div>
-    <figcaption className="subhead mt-2 flex items-start gap-1.5 text-label-2"><span className="mt-0.5 shrink-0"><Icon name="shield" size={16} /></span><span>Mock view: no camera or recognition model is running. Images would stay on the device; only labels sync.</span></figcaption>
   </figure>
 }

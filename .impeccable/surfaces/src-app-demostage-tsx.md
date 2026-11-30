@@ -13,7 +13,7 @@ Audience/job: a projected room (judges, classmates) watches a presenter run the 
 
 ## Direction contract
 
-THESIS: ShelfSense looks like an app that already ships. It is the category standard, a calm native-grade household app, executed at Apple Home / Reminders craft, and it refuses gimmicks, emoji and novelty chrome. Credibility comes from precision.
+THESIS: Aurora looks like an app that already ships. It is the category standard, a calm native-grade household app, executed at Apple Home / Reminders craft, and it refuses gimmicks, emoji and novelty chrome. Credibility comes from precision.
 
 OWN-WORLD: A true-black ground with elevated grouped surfaces (#1c1c1e, #2c2c2e) and hairline separators. One green tint for primary actions and "at home". Orange is reserved for anything awaiting review, red for removals and destructive actions, and each household member gets one fixed colour circle. System font stack on an iOS-like scale (large title, headline, body, footnote). Continuous 12–22 px radii and grouped inset lists. Groceries use monochrome line glyphs in tinted rounded squares, never emoji. The light theme mirrors grouped light (#f2f2f7).
 

@@ -42,9 +42,9 @@ export function DemoStage() {
   return (
     <SimulationContext.Provider value={simulation}>
     <div className="stage-scale mx-auto h-dvh max-w-[1720px] md:grid md:grid-cols-[minmax(320px,390px)_minmax(0,1fr)] md:gap-6 md:p-4 lg:gap-8 xl:px-8 2xl:grid-cols-[minmax(340px,400px)_minmax(0,1fr)] 2xl:gap-10 2xl:p-6">
-      <section className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden bg-bg md:rounded-[44px] md:border-[10px] md:border-[color:var(--bezel)] md:shadow-[var(--shadow)]" aria-label="ShelfSense demo app">
+      <section className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden bg-bg md:rounded-[44px] md:border-[10px] md:border-[color:var(--bezel)] md:shadow-[var(--shadow)]" aria-label="Aurora demo app">
         <header className="flex shrink-0 items-center justify-between gap-2 px-4 pt-3 pb-1 md:px-5">
-          <span className="headline flex items-center gap-2"><span className="text-tint-text"><Icon name="band" size={24} /></span>ShelfSense</span>
+          <span className="headline flex items-center gap-2"><span className="text-tint-text"><Icon name="band" size={24} /></span>Aurora</span>
           <div className="flex items-center gap-2">
             {complete && <Link className="flex min-h-11 items-center md:min-h-9" to="/review" aria-label={`Review queue, ${pending} pending`}><span className={`badge ${pending ? 'bg-review text-on-review' : ''}`}><Icon name="review" size={15} />{pending}</span></Link>}
             <span className="badge">Demo</span>

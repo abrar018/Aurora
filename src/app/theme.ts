@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react'
 
 export type Theme = 'dark' | 'light'
 
-const key = 'shelfsense-theme'
+const key = 'aurora-theme'
 const listeners = new Set<() => void>()
 
 function read(): Theme {

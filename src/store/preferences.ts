@@ -104,7 +104,7 @@ export const usePreferences = create<PreferenceStore>()(persist(
     removeFromShopping: (item) => set((state) => ({ shoppingList: state.shoppingList.filter((id) => id !== item) })),
   }),
   {
-    name: 'shelfsense-preferences', version: 1,
+    name: 'aurora-preferences', version: 1,
     storage: createJSONStorage(() => browserStorage),
     partialize: ({ setup, householdName, activeMember, shoppingList }) => ({ setup, householdName, activeMember, shoppingList }),
     merge: (saved, current) => isPreferences(saved)

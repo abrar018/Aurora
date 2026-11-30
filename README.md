@@ -1,4 +1,4 @@
-# ShelfSense
+# Aurora
 
 Frontend-only demo. Follow CLAUDE.md and consult ENGG525_Final_Report.docx
 before adding product behavior or claims.
@@ -65,7 +65,7 @@ run with Node's built-in test runner; no additional test dependency is needed.
 First-time visitors complete a five-step demo setup: welcome, camera consent,
 simulated pairing, fit guidance and concept alignment. No actual camera,
 network discovery or calibration is used. Setup choices are persisted in the
-separate, validated shelfsense-preferences storage entry. Revoking consent in
+separate, validated aurora-preferences storage entry. Revoking consent in
 Household returns the app to the privacy step without deleting groceries.
 
 The app includes:
@@ -111,7 +111,7 @@ changing the free inventory or deleting saved sample dates.
   filters. Scanner additions are movements, not evidence of purchases, and
   never create purchase records or spending totals.
 
-Premium state uses the versioned, validated shelfsense-premium storage entry
+Premium state uses the versioned, validated aurora-premium storage entry
 and the same storage fallback as the rest of the app. Unit tests cover plan
 gates, calendar dates, live inventory matching, history filters and persistence.
 

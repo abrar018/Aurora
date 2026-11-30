@@ -18,7 +18,7 @@ export const useDemoStore = create<DemoStore>()(persist(
     resetDemo: () => set(createSeedData()),
   }),
   {
-    name: 'shelfsense-demo',
+    name: 'aurora-demo',
     version: 1,
     storage: createJSONStorage(() => browserStorage),
     partialize: ({ inventory, events }) => ({ inventory, events }),

@@ -59,7 +59,6 @@ export function Onboarding() {
         <Point icon="camera">Two wide-angle RGB cameras face inward toward the doorway, with processing on a Raspberry Pi 5 + AI HAT+.</Point>
         <Point icon="fridge">Each grocery going in or out updates one shared household inventory.</Point>
       </ul>
-      <Note>This frontend demo uses fictional groceries and household members. Recognition accuracy and coverage remain untested.</Note>
     </>}
     {setup.step === 1 && <>
       <h2 className="title-3 mb-3">Your food labels, not your photos.</h2>
@@ -73,7 +72,7 @@ export function Onboarding() {
     </>}
     {setup.step === 2 && <>
       <div className="group p-4">
-        <div className="flex items-center gap-3"><IconChip icon="band" tone="tint" size={44} /><div><h2 className="headline">ShelfSense demo scanner</h2><p className="footnote">Ready to simulate</p></div></div>
+        <div className="flex items-center gap-3"><IconChip icon="band" tone="tint" size={44} /><div><h2 className="headline">Aurora demo scanner</h2><p className="footnote">Ready to simulate</p></div></div>
         <p className="subhead mt-3 text-label-2">Continue to simulate pairing the scanner to this household. No Bluetooth, Wi-Fi discovery, passwords or real device connection are used.</p>
       </div>
       <Note>The base shared inventory is free. This setup does not start a paid plan.</Note>
