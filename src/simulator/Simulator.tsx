@@ -28,7 +28,7 @@ export function Simulator({ onNavigate }: { onNavigate?: () => void }) {
   return <section className="grid min-w-0 gap-3 2xl:gap-4" aria-label="Simulator controls">
     <header className="hidden md:block">
       <h2 className="large-title">One pass. One update.</h2>
-      <p className="subhead mt-1 text-label-2">Scanner simulator · Raspberry Pi 5 + AI HAT+ · two RGB cameras · mock data</p>
+      <p className="subhead mt-1 text-label-2">Scanner simulator · Raspberry Pi 5 + AI HAT+ · one RGB camera · mock data</p>
     </header>
     <ScriptControls />
     <ScanVisuals />

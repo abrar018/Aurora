@@ -11,10 +11,7 @@ export const scriptSteps = [
   { title: 'A quick second look.', detail: 'Yogurt needs review. Tap Confirm Yogurt on the phone, or use “Do it for me”.' },
   { title: 'Skip a duplicate.', detail: 'Shopping mode finds milk already at home. No need to buy another.' },
 ] as const
-export const cameraFrames = [
-  { id: 'left', label: 'Left RGB', box: { x: 20, y: 30, width: 40, height: 48 }, skew: -12 },
-  { id: 'right', label: 'Right RGB', box: { x: 38, y: 28, width: 40, height: 48 }, skew: 12 },
-] as const
+export const cameraFrame = { id: 'centre', label: 'Wide-angle RGB', box: { x: 30, y: 30, width: 40, height: 48 } } as const
 export const passTiming = { normal: 1300, reduced: 80 }
 export const resetConfirmations = {
   'first-run': { title: 'Reset to first run?', detail: 'Restore inventory, activity, setup, household, shopping list and Premium to their seeds. Scanning will be disabled until setup is complete.', confirm: 'Reset to first run' },

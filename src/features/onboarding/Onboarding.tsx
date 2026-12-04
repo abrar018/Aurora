@@ -56,7 +56,7 @@ export function Onboarding() {
       <div className="group px-4 pt-4 pb-2"><SetupDiagram variant="welcome" /></div>
       <ul className="group rows rows-icon mt-4">
         <Point icon="band">A retrofit band mounts at the top front of an existing fridge.</Point>
-        <Point icon="camera">Two wide-angle RGB cameras face inward toward the doorway, with processing on a Raspberry Pi 5 + AI HAT+.</Point>
+        <Point icon="camera">One wide-angle RGB camera at the centre of the band looks down across the doorway, with processing on a Raspberry Pi 5 + AI HAT+.</Point>
         <Point icon="fridge">Each grocery going in or out updates one shared household inventory.</Point>
       </ul>
     </>}
@@ -88,7 +88,7 @@ export function Onboarding() {
     </>}
     {setup.step === 4 && <>
       <div className="group px-4 pt-4 pb-2"><SetupDiagram variant="align" /></div>
-      <p className="subhead mt-4 px-1 text-label-2">Both cameras should observe groceries passing through the same transfer area. The locating edge and adhesive pads are part of the mounting concept.</p>
+      <p className="subhead mt-4 px-1 text-label-2">The camera should see groceries passing through the whole transfer area. The locating edge and adhesive pads are part of the mounting concept.</p>
       <CheckRow checked={aligned} onChange={setAligned}>Mark the concept alignment as reviewed in this demo.</CheckRow>
       <Note>No camera feeds or calibration measurements are taken. Completing this flow does not validate recognition or fit.</Note>
     </>}

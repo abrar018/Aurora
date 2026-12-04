@@ -121,7 +121,7 @@ The desktop stage fits 1280×720 and 1920×1080 viewports without page scrolling
 The phone and simulator use the viewport height; phone content scrolls internally.
 At narrower sizes, the simulator remains available in the mobile drawer.
 
-Manual passes animate a catalogue grocery across a dual-RGB-camera doorway
+Manual passes animate a catalogue grocery across a single-RGB-camera doorway
 diagram. Left and right food-only mock views show the label and bounding box.
 High/low are explicit demo inputs, never recognition scores. The completion
 coordinator calls simulateScan once with a stable pass ID, including when both

@@ -451,7 +451,7 @@
       "name": "Camera Tile",
       "kind": "custom",
       "description": "Always-dark mock camera feed with a fixed feed palette; food and bounding boxes only.",
-      "html": "<div class=\"ds-feed\"><span class=\"ds-feed-cap\">Left RGB · on device</span><div class=\"ds-bbox\"><span class=\"ds-bbox-tab\">Milk</span></div><span class=\"ds-feed-pill\">High · demo input</span></div>",
+      "html": "<div class=\"ds-feed\"><span class=\"ds-feed-cap\">Wide-angle RGB · on device</span><div class=\"ds-bbox\"><span class=\"ds-bbox-tab\">Milk</span></div><span class=\"ds-feed-pill\">High · demo input</span></div>",
       "css": ".ds-feed { position: relative; display: flex; flex-direction: column; width: 320px; height: 120px; border-radius: 10px; background: var(--feed, #0c0d0e); color: #fff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; overflow: hidden; } .ds-feed-cap { padding: 6px 8px 0; font: 600 15px/20px inherit; color: rgb(255 255 255 / 0.85); } .ds-bbox { position: absolute; left: 22%; top: 28%; width: 44%; height: 36%; border: 2px solid var(--tint, #30d158); border-radius: 6px; } .ds-bbox-tab { position: absolute; bottom: 100%; left: -2px; margin-bottom: 1px; padding: 0 6px; border-radius: 4px; background: var(--tint, #30d158); color: var(--on-tint, #000); font: 600 15px/20px inherit; } .ds-feed-pill { position: absolute; right: 6px; bottom: 6px; padding: 0 8px; border-radius: 999px; background: rgb(0 0 0 / 0.75); color: #5fe08a; font: 600 16px/22px inherit; }"
     }
   ],
